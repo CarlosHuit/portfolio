@@ -7,12 +7,20 @@
 <meta name="description" content="Senior Full-Stack Engineer and AI Product Builder in Guatemala. Payments, onboarding, marketplaces and AI agents.">
 <meta name="theme-color" content="#0f1012">
 <link rel="canonical" href="https://carloshuit.github.io/portfolio/">
+<meta name="author" content="Carlos Huit">
+<meta property="og:site_name" content="Carlos Huit">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_GT">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://carloshuit.github.io/portfolio/">
 <meta property="og:title" content="Carlos Huit - Senior Full-Stack Engineer">
-<meta property="og:description" content="Payments, onboarding, marketplaces and AI agents.">
+<meta property="og:description" content="Senior Full-Stack Engineer and AI Product Builder in Guatemala. Payments, onboarding, marketplaces and AI agents.">
 <meta property="og:image" content="https://carloshuit.github.io/portfolio/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Carlos Huit, Senior Full-Stack Engineer and AI Product Builder">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Carlos Huit", "jobTitle": "Senior Full-Stack Engineer", "url": "https://carloshuit.github.io/portfolio/", "address": {"@type": "PostalAddress", "addressLocality": "Guatemala City", "addressCountry": "GT"}, "sameAs": ["https://www.linkedin.com/in/huit-carlos", "https://github.com/CarlosHuit"]}</script>
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -125,26 +133,38 @@ dd{margin:4px 0 0;color:var(--soft)}
   nav{display:none;order:9;grid-column:1/-1;flex-direction:column;gap:0;padding:8px 0 20px;border:0;border-radius:0;background:none}
   .open nav{display:flex}
   nav a,nav a.here{font-size:22px;letter-spacing:-.02em;color:var(--ink);background:none;padding:18px 0;border-radius:0;border-top:1px solid var(--line)}
-  h1{font-size:clamp(34px,10.2vw,60px)}
+  #field{height:100lvh}
+  h1{font-size:clamp(32px,9.4vw,60px)}
   .hero{align-items:flex-start}
-  .hero .wrap{padding-top:104px}
+  .hero .wrap{padding-block:80px 200px}
+  .lead{font-size:16px;line-height:1.42;margin-top:14px}
+  .act{margin-top:18px}
+  .act .btn{min-height:46px;padding-inline:22px}
   .hero .txt{width:100%}
   h1>span+span{margin-top:.22em}
-  .step{min-height:135svh;align-items:flex-end;padding-bottom:7svh}
-  .step .wrap::before{content:"";position:absolute;inset:-70px 0 -7svh;background:linear-gradient(transparent,var(--bg) 70px)}
+  .step{min-height:100svh;align-items:flex-end;padding-block:230px 24px}
+  .step .wrap::before{content:"";position:absolute;inset:-40px 0 -24px;background:linear-gradient(transparent,var(--bg) 40px)}
+  .step .wrap{translate:0 calc(var(--spare,0px)*.55);transition:translate .45s cubic-bezier(.2,.7,.2,1)}
   .step .txt{position:relative}
-  .step ul{margin-top:18px}
-  .step li{padding-block:9px}
+  .step ul{margin-top:14px;font-size:15.5px;line-height:1.4}
+  .step li{padding-block:7px}
   .step .txt{width:100%;max-width:560px}
-  .step p{margin-top:18px}
-  .step .where{margin-top:12px}
-  .outs{gap:0 16px;justify-content:space-between}
-  .outs .out{font-size:15.5px;margin-top:4px}
+  .step p{font-size:16.5px;line-height:1.45;margin-top:12px}
+  .step .where{font-size:15.5px;margin-top:6px}
+  .outs{gap:0 10px;justify-content:space-between}
+  .outs .out{font-size:clamp(13.5px,4vw,15.5px);margin-top:4px}
+  .plain{padding-top:108px}
   .job{grid-template-columns:minmax(0,1fr)}
   .job .tech{display:flex;flex-wrap:wrap;gap:0 6px}
   .job .tech li:not(:last-child)::after{content:","}
   dl{grid-template-columns:repeat(2,minmax(0,1fr))}
   .foot span{margin-left:0;flex-basis:100%}
+}
+@media(max-width:800px) and (prefers-reduced-motion:no-preference){
+  html{scroll-snap-type:y mandatory} /* sections taller than the screen still scroll freely */
+  [data-shape]{scroll-snap-align:start;scroll-snap-stop:always}
+  .job+.job,.stack{scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:72px} /* one company per swipe */
+  .stack{scroll-margin-top:108px}
 }
 @media(max-width:480px){dl{grid-template-columns:minmax(0,1fr);gap:22px}}
 </style>
@@ -167,27 +187,27 @@ dd{margin:4px 0 0;color:var(--soft)}
 <main>
 <section class="hero" id="top" data-shape="product"><div class="wrap"><div class="txt">
   <h1><span><span>Senior <i class="nw">Full-Stack</i> Engineer</span></span> <span><span>AI Product Builder</span></span></h1>
-  <p class="lead" data-t="lead">Hi, I'm Carlos. I've spent over 7 years building software, from card payments and marketplaces to mobile apps. These days I work with AI too, which lets me ship faster and take on bigger problems.</p>
+  <p class="lead" data-t="lead">Hi, I'm Carlos. I've spent over 7 years building software, from card payments and marketplaces to mobile apps. These days I also work with AI, which lets me ship faster and take on bigger problems.</p>
   <div class="act"><a class="btn" href="#work" data-t="ctaWork">See what I build</a><a class="out" href="#contact" data-t="ctaContact">Get in touch</a></div>
 </div></div></section>
 
 <section class="step" id="work" data-shape="card"><div class="wrap"><div class="txt">
   <h2 data-t="aT">Payments</h2>
-  <p data-t="aP">A payment bug costs someone money. I build so a charge never runs twice, never gets lost and can always be traced.</p>
+  <p data-t="aP">When payments break, someone loses money. I build them so a charge never runs twice, never gets lost and can always be traced.</p>
   <ul>
     <li data-t="a1">Card payments with authorization, capture and 3D Secure</li>
-    <li data-t="a2">Recurring payments, integrated with payment processors</li>
-    <li data-t="a3">Merchant settlements and review of suspicious transactions</li>
+    <li data-t="a2">Recurring payments integrated with payment processors</li>
+    <li data-t="a3">Merchant settlements and suspicious transaction review</li>
   </ul>
-  <p class="where"><span data-t="at1">At</span> <a href="https://www.vana.gt/" target="_blank" rel="noopener">Vana</a>, <a href="https://www.paggo.com/" target="_blank" rel="noopener">Paggo</a> <span data-t="and">and, as a freelancer,</span> <a href="https://tazkyo.com/" target="_blank" rel="noopener">Tazkyo</a></p>
+  <p class="where"><span data-t="at1">At</span> <a href="https://www.vana.gt/" target="_blank" rel="noopener">Vana</a>, <a href="https://www.paggo.com/" target="_blank" rel="noopener">Paggo</a> <span data-t="and">and, as a freelancer, for</span> <a href="https://tazkyo.com/" target="_blank" rel="noopener">Tazkyo</a></p>
 </div></div></section>
 
 <section class="step" data-shape="doc"><div class="wrap"><div class="txt">
   <h2 data-t="bT">Onboarding</h2>
-  <p data-t="bP">A slow sign-up loses customers. During my time at Paggo, we cut business onboarding from half a day, at best, to under 7 minutes.</p>
+  <p data-t="bP">A slow sign-up loses customers. At Paggo, we cut merchant onboarding from half a day at best to under 7 minutes.</p>
   <ul>
-    <li data-t="b1">KYC with an LLM in production that reads and reviews documents</li>
-    <li data-t="b2">Self-service, from sign-up to taking payments by POS or link</li>
+    <li data-t="b1">LLM-powered KYC in production, reading and reviewing documents</li>
+    <li data-t="b2">Self-service from sign-up to accepting payments by POS or payment link</li>
     <li data-t="b3">Review tools for the legal and operations teams</li>
   </ul>
   <p class="where"><span data-t="at2">At</span> <a href="https://www.paggo.com/" target="_blank" rel="noopener">Paggo</a></p>
@@ -197,7 +217,7 @@ dd{margin:4px 0 0;color:var(--soft)}
   <h2 data-t="cT">Marketplaces</h2>
   <p data-t="cP">A marketplace has to work for both sides. I built much of MarketMatch, where publishers, advertisers and brokers buy and sell leads and calls.</p>
   <ul>
-    <li data-t="c1">Around 24 microservices, mostly in Node.js, connected with Kafka</li>
+    <li data-t="c1">Around 24 microservices, mostly Node.js, connected through Kafka</li>
     <li data-t="c2">Lead and call routing</li>
     <li data-t="c3">Accounts, permissions, and traffic and revenue dashboards</li>
   </ul>
@@ -207,11 +227,11 @@ dd{margin:4px 0 0;color:var(--soft)}
 
 <section class="step" data-shape="phone"><div class="wrap"><div class="txt">
   <h2 data-t="eT">Mobile apps</h2>
-  <p data-t="eP">The app is what people see, but it needs everything behind it. On Tazkyo, an app for booking home services in Guatemala, I work on both.</p>
+  <p data-t="eP">The app is what people see, but a lot happens behind it. I work on both sides of Tazkyo, an app for booking home services in Guatemala.</p>
   <ul>
     <li data-t="e1">React Native app, live on the App Store and Google Play</li>
     <li data-t="e2">API and back office with NestJS and Next.js</li>
-    <li data-t="e3">AWS infrastructure, defined as code with CDK</li>
+    <li data-t="e3">AWS infrastructure defined as code with CDK</li>
   </ul>
   <p class="where"><span data-t="eW">Freelance work, live since 2026</span></p>
   <div class="outs">
@@ -223,29 +243,29 @@ dd{margin:4px 0 0;color:var(--soft)}
 
 <section class="step" data-shape="bots"><div class="wrap"><div class="txt">
   <h2 data-t="dT">AI agents</h2>
-  <p data-t="dP">Agents help me ship faster, but speed is worth nothing if the code breaks. That's why every stage has tests, review and human approval.</p>
+  <p data-t="dP">Agents help me ship faster, but speed means nothing if the code breaks. That's why every stage includes tests, review and human approval.</p>
   <ul>
     <li data-t="d1">A harness where agents plan, code, test and review</li>
-    <li data-t="d2">Loops that fix and review again until everything passes</li>
-    <li data-t="d3">Evals to compare one version with another</li>
+    <li data-t="d2">Loops that fix and re-check the work until everything passes</li>
+    <li data-t="d3">Evals to compare one version against another</li>
   </ul>
-  <p class="where"><span data-t="dW">In my daily work</span></p>
+  <p class="where"><span data-t="dW">Part of my daily work</span></p>
 </div></div></section>
 
 <section class="plain" id="experience" data-shape="rest"><div class="wrap">
   <h2 data-t="expT">Experience</h2>
   <div class="jobs">
     <article class="job"><div><h3><a href="https://www.vana.gt/" target="_blank" rel="noopener">Vana</a></h3><p class="role">Backend Software Engineer</p><time data-t="j1d">2026 - Present</time></div>
-      <div><p class="what" data-t="j1">Backend for credit and buy now, pay later products.</p><ul class="did"><li data-t="j1_1">Credit origination and user sign-up</li><li data-t="j1_2">Card payments, recurring payments and settlements</li><li data-t="j1_3">REST APIs that other teams build on</li><li data-t="j1_4">Development with AI agents and evals</li></ul></div>
+      <div><p class="what" data-t="j1">Backend for lending and buy now, pay later products.</p><ul class="did"><li data-t="j1_1">Loan origination and user sign-up</li><li data-t="j1_2">Card payments, recurring payments and settlements</li><li data-t="j1_3">REST APIs that other teams build on</li><li data-t="j1_4">Development with AI agents and evals</li></ul></div>
       <ul class="tech"><li>TypeScript</li><li>AWS</li><li>Serverless</li><li data-t="j1t">Event-driven</li><li>DDD</li></ul></article>
     <article class="job"><div><h3><a href="https://www.paggo.com/" target="_blank" rel="noopener">Paggo</a></h3><p class="role">Senior Full-Stack Engineer</p><time>2024 - 2025</time></div>
-      <div><p class="what" data-t="j2">Payments platform in Guatemala, where I also took on technical leadership.</p><ul class="did"><li data-t="j2_1">Self-service onboarding with automatic document review</li><li data-t="j2_2">Merchant settlements and accounts payable</li><li data-t="j2_3">Review of suspicious transactions, with an audit trail</li><li data-t="j2_4">Back office for operations, sales and support</li></ul></div>
+      <div><p class="what" data-t="j2">Payments platform in Guatemala, where I also took on a technical leadership role.</p><ul class="did"><li data-t="j2_1">Self-service onboarding with automated document review</li><li data-t="j2_2">Merchant settlements and accounts payable</li><li data-t="j2_3">Suspicious transaction review with an audit trail</li><li data-t="j2_4">Back office for operations, sales and support</li></ul></div>
       <ul class="tech"><li>Node.js</li><li>NestJS</li><li>React</li><li>React Native</li><li>PostgreSQL</li><li>AWS</li></ul></article>
     <article class="job"><div><h3>EasyGo</h3><p class="role">Full-Stack Engineer</p><time>2023 - 2024</time></div>
-      <div><p class="what" data-t="j3">Software company with projects for clients in several industries.</p><ul class="did"><li data-t="j3_1">Payment gateway integrations for online stores</li><li data-t="j3_2">Insurance platform</li><li data-t="j3_3">Modules for a telecom company</li><li data-t="j3_4">Maintenance and upgrades of legacy systems</li></ul></div>
+      <div><p class="what" data-t="j3">Software company building projects for clients across industries.</p><ul class="did"><li data-t="j3_1">Payment gateway integrations for online stores</li><li data-t="j3_2">Insurance platform</li><li data-t="j3_3">Modules for a telecom company</li><li data-t="j3_4">Maintenance and upgrades of legacy systems</li></ul></div>
       <ul class="tech"><li>Node.js</li><li>Java</li><li>React</li><li>Angular</li><li>SQL Server</li></ul></article>
     <article class="job"><div><h3>Capital Valley Tech</h3><p class="role">Full-Stack Engineer</p><time>2019 - 2023</time></div>
-      <div><p class="what" data-t="j4">Where I started as a junior and grew into the engineer I am today.</p><ul class="did"><li data-t="j4_1">End-to-end systems, backend and frontend</li><li data-t="j4_2">New microservices system, with Kafka</li><li data-t="j4_3">Complex SQL ETLs and data analysis</li><li data-t="j4_4">Third-party integrations and legacy modernization</li></ul></div>
+      <div><p class="what" data-t="j4">Where I started as a junior and grew as an engineer.</p><ul class="did"><li data-t="j4_1">Complete systems, from backend to frontend</li><li data-t="j4_2">A new microservices system with Kafka</li><li data-t="j4_3">Complex SQL ETL pipelines and data analysis</li><li data-t="j4_4">Third-party integrations and legacy modernization</li></ul></div>
       <ul class="tech"><li>Node.js</li><li>NestJS</li><li>Python</li><li>React</li><li>PostgreSQL</li><li>Docker</li><li>Kubernetes</li></ul></article>
   </div>
   <div class="stack">
@@ -289,7 +309,7 @@ const ES={
   bT:'Onboarding',
   bP:'Un registro lento hace perder clientes. Cuando estuve en Paggo, logramos que el onboarding de un negocio pasara de medio día, en el mejor de los casos, a menos de 7 minutos.',
   b1:'KYC con un LLM en producción que lee y revisa documentos',
-  b2:'Autoservicio, desde el registro hasta cobrar con POS o links de pago',
+  b2:'El negocio se registra solo y empieza a cobrar con POS o links de pago',
   b3:'Herramientas de revisión para los equipos legal y de operaciones',
   cT:'Marketplaces',
   cP:'Un marketplace tiene que funcionar para los dos lados. Desarrollé gran parte de MarketMatch, donde publishers, anunciantes y brokers compran y venden leads y llamadas.',
@@ -323,7 +343,7 @@ const ES={
   j1_4:'Desarrollo con agentes de IA y evals',
   j1t:'Eventos',
   j2:'Plataforma de pagos en Guatemala, donde también tuve un rol de liderazgo técnico.',
-  j2_1:'Onboarding por autoservicio, con revisión automática de documentos',
+  j2_1:'Onboarding que el negocio completa solo, con revisión automática de documentos',
   j2_2:'Liquidaciones a comercios y cuentas por pagar',
   j2_3:'Revisión de transacciones sospechosas, con trazabilidad',
   j2_4:'Backoffice para operaciones, ventas y soporte',
@@ -626,10 +646,15 @@ const VIEW={
   rest:[.2,0,0,.5,1.05,.4,.5,1.05,.72],
   chat:[.06,-.32,.22,.72,.45,.18,.5,.31,.3]
 };
-let names=0,textEnd=0,W=0,H=0,phone=false,shape='product',time=0,last=0,raf=0;
+let spare=0,names=0,W=0,H=0,phone=false,shape='product',time=0,last=0,raf=0;
 const cam={rx:.07,ry:-.3,x:.73,y:.5,s:.186},mouse={x:0,y:0,sx:0,sy:0,px:-999,py:-999};
 const secs=[...document.querySelectorAll('[data-shape]')];
-const COLORS=['#f2f0ea','#ffb08f'],LEVELS=7;
+const COLORS=['#f2f0ea','#ffb08f'];
+// each dot is a stamp of these two images: building new paths every frame fills the memory of a phone until the tab dies
+const DOTS=COLORS.map(c=>{
+  const d=document.createElement('canvas');d.width=d.height=16;
+  const g=d.getContext('2d');g.fillStyle=c;g.beginPath();g.arc(8,8,7.5,0,Math.PI*2);g.fill();return d;
+});
 
 const pickShape=()=>{
   const mid=innerHeight*.55;let now=secs[0];
@@ -639,11 +664,29 @@ const pickShape=()=>{
   for(const a of $('nav').children)a.classList.toggle('here',a.hash==='#'+id);
   if(now.dataset.shape!==shape){shape=now.dataset.shape;if(calm.matches)still()}
 };
+// on phones each figure is fitted to the free space its section leaves next to the text
+const reach={},room={};
+const measure=k=>{
+  const v=VIEW[k],cX=Math.cos(v[0]),sX=Math.sin(v[0]),e={up:0,down:k==='bots'?1.2:0,side:0};
+  for(const t of [1,3.3,5.7,8.1])for(const w of [-1,0,1]){
+    SHAPES[k](t);const cY=Math.cos(v[1]+w*v[2]),sY=Math.sin(v[1]+w*v[2]);
+    for(let i=0;i<N;i++){
+      const j=i*5;if(T[j+3]<.1)continue;
+      const z0=-T[j]*sY+T[j+2]*cY,p=3.6/(3.6+T[j+1]*sX+z0*cX),y=(T[j+1]*cX-z0*sX)*p;
+      e.up=Math.max(e.up,-y);e.down=Math.max(e.down,y);e.side=Math.max(e.side,Math.abs(T[j]*cY+T[j+2]*sY)*p);
+    }
+  }
+  return e;
+};
+const fit=()=>{
+  const e=reach[shape]||(reach[shape]=measure(shape)),top=room[shape][0],end=room[shape][1]+spare*(shape==='product'?.85:shape==='chat'?0:.55);
+  const s=Math.max(40,Math.min((end-top)/(e.up+e.down),(W/2-16)/e.side,190));
+  return{s,y:(top+end)/2+(e.up-e.down)*s/2};
+};
 const aim=()=>{
-  const v=VIEW[shape],o=phone?6:3,unit=phone?Math.min(W,H*.62):Math.min(W,H*1.75);
-  const wide=shape==='rest',flat=shape==='bots';
-  const s=v[o+2]*(wide?Math.max(W,H*.7):unit);
-  const y=phone&&shape==='product'?Math.max(v[o+1]*H,textEnd+s*.92+24):v[o+1]*H; // on phones the figure goes below the text
+  const v=VIEW[shape],o=phone?6:3,wide=shape==='rest',flat=shape==='bots';
+  const unit=wide?Math.max(W,H*.7):Math.min(W,H*1.75);
+  const {s,y}=phone&&!wide?fit():{s:v[o+2]*unit,y:v[o+1]*H};
   return{rx:v[0]+mouse.sy*(flat?0:wide?.05:.16),ry:v[1]+Math.sin(time*.45)*v[2]+mouse.sx*(flat?.05:.28),x:v[o]*W,y,s};
 };
 const step=(dt,jump)=>{
@@ -659,7 +702,8 @@ const step=(dt,jump)=>{
 const paint=()=>{
   cx.clearRect(0,0,W,H);
   const cX=Math.cos(cam.rx),sX=Math.sin(cam.rx),cY=Math.cos(cam.ry),sY=Math.sin(cam.ry),D=3.6;
-  const paths=Array.from({length:LEVELS*2},()=>new Path2D()),dot=Math.max(1.15,Math.min(cam.s/190,2.1))*(phone?1:shape==='bots'?1.4:shape==='product'?1.25:1);
+  const dot=Math.max(1.15,Math.min(cam.s/190,2.1))*(phone?1:shape==='bots'?1.4:shape==='product'?1.25:1);
+  const clear=phone&&shape==='product'?room.product[0]-14-scrollY:-1e4; // on phones the dots never cross the cover text
   for(let i=0;i<N;i++){
     const k=i*5,al=P[k+3];if(al<.03)continue;
     const x=P[k]*cY+P[k+2]*sY,z0=-P[k]*sY+P[k+2]*cY,y=P[k+1]*cX-z0*sX,z=P[k+1]*sX+z0*cX;
@@ -668,12 +712,9 @@ const paint=()=>{
     const dx=sx-mouse.px,dy=sy-mouse.py,d=dx*dx+dy*dy;
     if(d<14400){const m=Math.sqrt(d)||1,f=(1-m/120)**2*34;sx+=dx/m*f;sy+=dy/m*f}
     if(sx<-6||sy<-6||sx>W+6||sy>H+6)continue;
-    const a=Math.min(1,al*Math.min(1.15,p)),r=dot*p*(.55+a*.75);
-    const path=paths[Math.min(LEVELS-1,(a*LEVELS)|0)+(P[k+4]>.45?LEVELS:0)];
-    path.moveTo(sx+r,sy);path.arc(sx,sy,r,0,TAU);
-  }
-  for(let b=0;b<paths.length;b++){
-    cx.globalAlpha=((b%LEVELS)+1)/LEVELS;cx.fillStyle=COLORS[b<LEVELS?0:1];cx.fill(paths[b]);
+    if(sy<clear)continue;
+    const a=Math.min(1,al*Math.min(1.15,p))*Math.min(1,(sy-clear)/14),r=dot*p*(.55+a*.75);
+    cx.globalAlpha=a;cx.drawImage(DOTS[P[k+4]>.45?1:0],sx-r*1.07,sy-r*1.07,r*2.14,r*2.14);
   }
   names+=((shape==='bots'?1:0)-names)*.08;
   if(names>.02){ // role names under each station
@@ -700,18 +741,28 @@ const frame=n=>{
   step(dt);paint();raf=requestAnimationFrame(frame);
 };
 const run=()=>{cancelAnimationFrame(raf);if(calm.matches)still();else if(!document.hidden){last=performance.now();raf=requestAnimationFrame(frame)}};
+const probe=document.createElement('div');probe.style.cssText='position:absolute;top:0;width:0;height:100svh;visibility:hidden';document.body.append(probe);
+const spread=()=>{ // when the browser hides its bar, the extra height is shared between figure and text
+  spare=phone?Math.max(0,Math.min(160,innerHeight-probe.offsetHeight)):0;
+  document.documentElement.style.setProperty('--spare',spare+'px');
+};
 const size=()=>{
   const r=Math.min(devicePixelRatio||1,2);
   W=cv.clientWidth;H=cv.clientHeight;phone=W<=800;
-  textEnd=document.querySelector('.act').getBoundingClientRect().bottom+scrollY;
+  for(const sec of secs){ // free space, measured with the section aligned to the top of the screen
+    const edge=q=>{let y=0;for(let n=sec.querySelector(q);n&&n!==sec;n=n.offsetParent)y+=n.offsetTop-(n.offsetParent===sec.offsetParent?sec.offsetTop:0);return y};
+    room[sec.dataset.shape]=sec.id==='top'?[edge('.act')+sec.querySelector('.act').offsetHeight+26,sec.offsetHeight-28]:[88,edge('h2')-18];
+  }
+  spread();
   cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
   if(calm.matches)still();
 };
 pickShape();size();step(0,true);
 for(let i=0;i<N;i++){P[i*5+1]+=(seed[i]-.5)*2.4;P[i*5+3]=0} // the field settles in on load
 run();
-const ro=new ResizeObserver(size);ro.observe(cv);ro.observe(document.querySelector('.lead'));
+const ro=new ResizeObserver(size);ro.observe(cv);for(const t of document.querySelectorAll('.lead,.step .txt'))ro.observe(t);
 addEventListener('scroll',pickShape,{passive:true});
+addEventListener('resize',()=>{spread();if(calm.matches)still()});
 document.addEventListener('visibilitychange',run);
 calm.addEventListener('change',run);
 if(matchMedia('(hover:hover)').matches){
