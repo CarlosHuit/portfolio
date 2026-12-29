@@ -1,991 +1,723 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
-
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Carlos Huit | Senior Software Engineer</title>
-  <meta name="description" content="Senior Software Engineer building reliable, production-ready web systems.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carlos Huit - Senior Full-Stack Engineer</title>
+<meta name="description" content="Senior Full-Stack Engineer and AI Product Builder in Guatemala. Payments, onboarding, marketplaces and AI agents.">
+<meta name="theme-color" content="#0f1012">
+<link rel="canonical" href="https://carloshuit.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://carloshuit.github.io/portfolio/">
+<meta property="og:title" content="Carlos Huit - Senior Full-Stack Engineer">
+<meta property="og:description" content="Payments, onboarding, marketplaces and AI agents.">
+<meta property="og:image" content="https://carloshuit.github.io/portfolio/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1012'/%3E%3Cg fill='%23f2f0ea'%3E%3Ccircle cx='9' cy='23' r='4'/%3E%3Ccircle cx='18' cy='17' r='3'/%3E%3Ccircle cx='25' cy='10' r='2' fill='%23ffb08f'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1012;--ink:#f2f0ea;--soft:#a9a8a4;--line:#2c2d31;--warm:#ffb08f}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{color:var(--ink);font:400 17px/1.55 Geist,Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--warm);outline-offset:5px;border-radius:3px}
+h1,h2,h3{font-weight:500;letter-spacing:-.04em;line-height:1;text-wrap:balance}
+p{text-wrap:pretty}
+#field{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.wrap{position:relative;max-width:1360px;margin-inline:auto;padding-inline:max(4.5vw,20px)}
+.skip{position:absolute;left:-999px;z-index:9}
+.skip:focus{left:16px;top:12px;background:var(--ink);color:var(--bg);padding:10px 16px}
 
-  <!-- Google Fonts: Roboto -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+header{position:fixed;z-index:5;inset:0 0 auto}
+header::before{content:"";position:absolute;inset:0 0 -28px;background:linear-gradient(var(--bg) 72%,transparent);opacity:0;transition:opacity .3s;pointer-events:none}
+header.solid::before,header.open::before{opacity:1}
+header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:84px}
+.name{display:inline-flex;align-items:center;gap:11px;justify-self:start;font-weight:500;font-size:17px;text-decoration:none;padding-block:12px}
+.name svg{width:24px;height:24px}
+nav{display:flex;gap:2px;padding:4px;border:1px solid var(--line);border-radius:999px;background:#17181b}
+nav a{text-decoration:none;font-size:15px;line-height:1;padding:12px 18px;border-radius:999px;color:var(--soft);transition:color .2s,background .2s}
+nav a:hover{color:var(--ink)}
+nav a.here{color:var(--bg);background:var(--ink)}
+.lang{justify-self:end;display:inline-flex;gap:12px;text-decoration:none;font-size:15px;padding:12px 0;color:#77777b}
+.lang span{transition:color .2s}
+html[lang=es] .lang span:first-child,html[lang=en] .lang span:last-child{color:var(--ink)}
+.lang:hover span{color:var(--warm)}
+.menu{display:none}
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+.hero{min-height:100svh;display:flex;align-items:center}
+.hero .wrap{width:100%;padding-block:100px 60px}
+.hero .txt{width:min(47%,620px)}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;margin-top:clamp(26px,2.6vw,38px)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--warm)}
+.act .out{margin:0}
+h1{font-size:clamp(38px,4.4vw,68px);line-height:1.04;letter-spacing:-.045em}
+h1 span{display:block;overflow:clip;overflow-clip-margin:.12em}
+h1 span>span{overflow:visible}
+.nw{font-style:normal;white-space:nowrap}
+.lead{font-size:clamp(17px,1.35vw,20px);line-height:1.5;max-width:30em;margin-top:clamp(20px,2vw,28px);color:#d0cec8}
 
-  <!-- Tailwind Config -->
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        fontFamily: {
-          sans: ['Roboto', 'sans-serif'],
-        },
-        extend: {
-          colors: {
-            // slate: {
-            //     850: '#1e293b', // Custom depth
-            //     950: '#020617',
-            // },
-            brand: {
-              light: '#3b82f6', // blue-500
-              dark: '#60a5fa',  // blue-400
-            },
-            dark: {
-              bg: '#0f172a',    // slate-900
-              card: '#1e293b',  // slate-800
-              text: '#f1f5f9',  // slate-100
-              muted: '#94a3b8'  // slate-400
-            },
-            light: {
-              bg: '#ffffff',
-              card: '#f8fafc',  // slate-50
-              text: '#0f172a',  // slate-900
-              muted: '#475569'  // slate-600
-            }
-          },
-          animation: {
-            'marquee': 'marquee 40s linear infinite',
-            'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
-          },
-          keyframes: {
-            marquee: {
-              '0%': { transform: 'translateX(0%)' },
-              '100%': { transform: 'translateX(-50%)' },
-            },
-            fadeInUp: {
-              '0%': { opacity: '0', transform: 'translateY(20px)' },
-              '100%': { opacity: '1', transform: 'translateY(0)' },
-            }
-          }
-        }
-      }
-    }
-  </script>
+.step{min-height:135vh;display:flex;align-items:center}
+.step .wrap{width:100%}
+.step .txt{width:min(44%,480px)}
+h2{font-size:clamp(34px,4vw,60px)}
+.step p{font-size:clamp(17px,1.25vw,19px);line-height:1.55;margin-top:20px;color:#d0cec8}
+.step ul{list-style:none;padding:0;margin-top:24px;font-size:clamp(16px,1.15vw,17.5px);line-height:1.45}
+.step li{position:relative;padding:11px 0 11px 22px;border-top:1px solid var(--line)}
+.step li:last-child{border-bottom:1px solid var(--line)}
+.step li::before{content:"";position:absolute;left:2px;top:1.35em;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:var(--warm)}
+.step .where{font-size:16px;color:var(--soft);margin-top:20px}
+.where a{display:inline-block;padding-block:8px;color:var(--ink);text-decoration-color:var(--warm);text-underline-offset:5px}
+.where a:hover{color:var(--warm)}
+.out{display:inline-block;margin-top:14px;padding-block:10px;font-weight:500;text-decoration-color:var(--warm);text-underline-offset:7px;text-decoration-thickness:2px}
+.outs{display:flex;flex-wrap:wrap;gap:0 26px}
+.out:hover{color:var(--warm)}
 
-  <style>
-    /* Custom Utilities */
-    body {
-      font-feature-settings: "cv11", "ss01";
-      -webkit-font-smoothing: antialiased;
-    }
+.plain{padding-block:clamp(80px,12vw,180px)}
+.plain h2{font-size:clamp(30px,3.2vw,48px)}
+.jobs{margin-top:clamp(36px,5vw,72px)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) minmax(0,.5fr);gap:18px clamp(28px,4vw,64px);padding-block:clamp(32px,3.4vw,52px);border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.job h3{letter-spacing:-.025em;font-size:clamp(24px,2vw,30px)}
+.job h3 a{text-decoration-color:var(--warm);text-decoration-thickness:2px;text-underline-offset:7px}
+.job h3 a:hover{color:var(--warm)}
+.job .role{margin-top:12px}
+.job time{display:block;margin-top:2px;color:var(--soft)}
+.job .what{font-size:clamp(18px,1.4vw,21px);line-height:1.4;letter-spacing:-.01em}
+.job ul{list-style:none;padding:0}
+.job .did{margin-top:18px;display:grid;gap:9px;color:#d0cec8}
+.job .did li{position:relative;padding-left:20px;line-height:1.45}
+.job .did li::before{content:"";position:absolute;left:1px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--warm)}
+.job .tech{color:var(--soft);font-size:16px;line-height:1.75}
+.stack{margin-top:clamp(80px,10vw,150px)}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,56px) 40px;margin-top:clamp(36px,5vw,72px)}
+dt{font-weight:500}
+dd{margin:4px 0 0;color:var(--soft)}
 
-    /* Hide scrollbar for marquee but allow functionality */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
+.contact{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end}
+.contact .wrap{width:100%;padding-block:120px 36px}
+.contact h2{font-size:clamp(40px,5.4vw,82px);letter-spacing:-.045em}
+.mail{display:inline-block;margin-top:clamp(24px,3vw,44px);font-size:clamp(19px,1.7vw,25px);font-weight:500;padding-block:8px;text-decoration-color:var(--warm);text-decoration-thickness:2px;text-underline-offset:9px}
+.mail:hover{color:var(--warm)}
+.foot{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:clamp(40px,6vw,90px);color:var(--soft)}
+.foot a{padding-block:10px;color:var(--ink);text-underline-offset:6px}
+.foot span{padding-block:10px;margin-left:auto}
 
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    /* Modal Transitions */
-    .modal-enter {
-      opacity: 0;
-      transform: scale(0.95);
-    }
-
-    .modal-enter-active {
-      opacity: 1;
-      transform: scale(1);
-      transition: opacity 300ms, transform 300ms;
-    }
-
-    .modal-exit {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .modal-exit-active {
-      opacity: 0;
-      transform: scale(0.95);
-      transition: opacity 200ms, transform 200ms;
-    }
-
-    /* Observer Animation Classes */
-    .reveal-on-scroll {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-    }
-
-    .reveal-on-scroll.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  </style>
+@media(prefers-reduced-motion:no-preference){
+  h1 span>span{animation:rise 1.1s cubic-bezier(.16,1,.3,1) backwards}
+  h1 span:nth-child(2)>span{animation-delay:.1s}
+  .lead{animation:fade 1s .45s ease-out backwards}
+  .act{animation:fade 1s .6s ease-out backwards}
+  @keyframes rise{from{transform:translateY(112%)}}
+  @keyframes fade{from{opacity:0;transform:translateY(14px)}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:800px){
+  header .wrap{grid-template-columns:1fr auto auto;grid-template-rows:68px;gap:0 8px;min-height:68px}
+  header.open::before{inset:0;background:var(--bg)}
+  header>.wrap>*{position:relative}
+  .menu{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:#17181b;color:inherit;font-family:inherit;font-size:15px;cursor:pointer}
+  .lang{padding-inline:12px}
+  nav{display:none;order:9;grid-column:1/-1;flex-direction:column;gap:0;padding:8px 0 20px;border:0;border-radius:0;background:none}
+  .open nav{display:flex}
+  nav a,nav a.here{font-size:22px;letter-spacing:-.02em;color:var(--ink);background:none;padding:18px 0;border-radius:0;border-top:1px solid var(--line)}
+  h1{font-size:clamp(34px,10.2vw,60px)}
+  .hero{align-items:flex-start}
+  .hero .wrap{padding-top:104px}
+  .hero .txt{width:100%}
+  h1>span+span{margin-top:.22em}
+  .step{min-height:135svh;align-items:flex-end;padding-bottom:7svh}
+  .step .wrap::before{content:"";position:absolute;inset:-70px 0 -7svh;background:linear-gradient(transparent,var(--bg) 70px)}
+  .step .txt{position:relative}
+  .step ul{margin-top:18px}
+  .step li{padding-block:9px}
+  .step .txt{width:100%;max-width:560px}
+  .step p{margin-top:18px}
+  .step .where{margin-top:12px}
+  .outs{gap:0 16px;justify-content:space-between}
+  .outs .out{font-size:15.5px;margin-top:4px}
+  .job{grid-template-columns:minmax(0,1fr)}
+  .job .tech{display:flex;flex-wrap:wrap;gap:0 6px}
+  .job .tech li:not(:last-child)::after{content:","}
+  dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot span{margin-left:0;flex-basis:100%}
+}
+@media(max-width:480px){dl{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
 </head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<a class="skip" href="#work" data-t="skip">Skip to content</a>
 
-<body
-  class="bg-slate-50 text-slate-800 dark:bg-dark-bg dark:text-slate-200 transition-colors duration-300 selection:bg-indigo-500 selection:text-white">
-
-  <!-- Navigation -->
-  <nav
-    class="fixed w-full z-50 top-0 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-dark-bg/80 backdrop-blur-md">
-    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="text-xl font-bold tracking-tight text-slate-900 dark:text-white uppercase"
-        id="nav-logo">CH.</a>
-
-      <div class="flex items-center gap-6">
-        <!-- Desktop Nav Links -->
-        <div class="hidden md:flex gap-6 text-sm font-medium" id="nav-links">
-          <!-- Injected by JS -->
-        </div>
-
-        <div class="flex items-center gap-3 pl-3 border-l border-slate-300 dark:border-slate-700">
-          <!-- Lang Toggle -->
-          <button id="lang-toggle"
-            class="text-xs font-bold tracking-wider px-2 py-1 rounded hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
-            ES
-          </button>
-          <!-- Theme Toggle -->
-          <button id="theme-toggle"
-            class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors"
-            aria-label="Toggle Theme">
-            <!-- Sun Icon -->
-            <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
-              </path>
-            </svg>
-            <!-- Moon Icon -->
-            <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
+<header id="bar"><div class="wrap">
+  <a class="name" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#f2f0ea"><circle cx="4" cy="19" r="3.4"/><circle cx="12" cy="13" r="2.7"/></g><circle cx="19" cy="6.5" r="2.1" fill="#ffb08f"/></svg><span>Carlos Huit</span></a>
+  <nav id="nav">
+    <a href="#work" data-t="navWork">What I build</a>
+    <a href="#experience" data-t="navExp">Experience</a>
+    <a href="#contact" data-t="navContact">Contact</a>
   </nav>
+  <a class="lang" id="lang" href="?lang=es" hreflang="es" aria-label="Español"><span>ES</span><span>EN</span></a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav" data-t="menu">Menu</button>
+</div></header>
 
-  <!-- Main Content Injection Point -->
-  <main id="app" class="pt-16">
-    <!-- Content renders here -->
-  </main>
+<main>
+<section class="hero" id="top" data-shape="product"><div class="wrap"><div class="txt">
+  <h1><span><span>Senior <i class="nw">Full-Stack</i> Engineer</span></span> <span><span>AI Product Builder</span></span></h1>
+  <p class="lead" data-t="lead">Hi, I'm Carlos. I've spent over 7 years building software, from card payments and marketplaces to mobile apps. These days I work with AI too, which lets me ship faster and take on bigger problems.</p>
+  <div class="act"><a class="btn" href="#work" data-t="ctaWork">See what I build</a><a class="out" href="#contact" data-t="ctaContact">Get in touch</a></div>
+</div></div></section>
 
-  <!-- Footer -->
-  <footer class="py-12 border-t border-slate-200 dark:border-slate-800 mt-20">
-    <div class="max-w-5xl mx-auto px-6 text-center text-sm text-slate-500 dark:text-slate-400">
-      <p>&copy; <span id="year"></span> Carlos Huit. <span id="footer-rights"></span></p>
-    </div>
-  </footer>
+<section class="step" id="work" data-shape="card"><div class="wrap"><div class="txt">
+  <h2 data-t="aT">Payments</h2>
+  <p data-t="aP">A payment bug costs someone money. I build so a charge never runs twice, never gets lost and can always be traced.</p>
+  <ul>
+    <li data-t="a1">Card payments with authorization, capture and 3D Secure</li>
+    <li data-t="a2">Recurring payments, integrated with payment processors</li>
+    <li data-t="a3">Merchant settlements and review of suspicious transactions</li>
+  </ul>
+  <p class="where"><span data-t="at1">At</span> <a href="https://www.vana.gt/" target="_blank" rel="noopener">Vana</a>, <a href="https://www.paggo.com/" target="_blank" rel="noopener">Paggo</a> <span data-t="and">and, as a freelancer,</span> <a href="https://tazkyo.com/" target="_blank" rel="noopener">Tazkyo</a></p>
+</div></div></section>
 
-  <!-- Modal Container -->
-  <div id="modal-backdrop"
-    class="fixed inset-0 z-[60] bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4 sm:p-6 opacity-0 transition-opacity duration-300"
-    aria-hidden="true">
-    <div id="modal-panel"
-      class="bg-white dark:bg-slate-900 w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-lg shadow-2xl border border-slate-200 dark:border-slate-700 transform scale-95 transition-all duration-300 flex flex-col relative"
-      role="dialog" aria-modal="true">
-      <!-- Close Button -->
-      <button id="modal-close"
-        class="absolute top-4 right-4 p-2 text-slate-500 hover:text-slate-800 dark:hover:text-white transition-colors z-10 bg-white/50 dark:bg-black/50 rounded-full">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-        </svg>
-      </button>
+<section class="step" data-shape="doc"><div class="wrap"><div class="txt">
+  <h2 data-t="bT">Onboarding</h2>
+  <p data-t="bP">A slow sign-up loses customers. During my time at Paggo, we cut business onboarding from half a day, at best, to under 7 minutes.</p>
+  <ul>
+    <li data-t="b1">KYC with an LLM in production that reads and reviews documents</li>
+    <li data-t="b2">Self-service, from sign-up to taking payments by POS or link</li>
+    <li data-t="b3">Review tools for the legal and operations teams</li>
+  </ul>
+  <p class="where"><span data-t="at2">At</span> <a href="https://www.paggo.com/" target="_blank" rel="noopener">Paggo</a></p>
+</div></div></section>
 
-      <!-- Modal Content -->
-      <div id="modal-content" class="p-0">
-        <!-- Injected via JS -->
-      </div>
-    </div>
+<section class="step" data-shape="shop"><div class="wrap"><div class="txt">
+  <h2 data-t="cT">Marketplaces</h2>
+  <p data-t="cP">A marketplace has to work for both sides. I built much of MarketMatch, where publishers, advertisers and brokers buy and sell leads and calls.</p>
+  <ul>
+    <li data-t="c1">Around 24 microservices, mostly in Node.js, connected with Kafka</li>
+    <li data-t="c2">Lead and call routing</li>
+    <li data-t="c3">Accounts, permissions, and traffic and revenue dashboards</li>
+  </ul>
+  <p class="where"><span data-t="cW">Freelance work for Capital Valley Tech</span></p>
+  <a class="out" href="https://marketmatch.ai/" target="_blank" rel="noopener" data-t="cL">Visit marketmatch.ai</a>
+</div></div></section>
+
+<section class="step" data-shape="phone"><div class="wrap"><div class="txt">
+  <h2 data-t="eT">Mobile apps</h2>
+  <p data-t="eP">The app is what people see, but it needs everything behind it. On Tazkyo, an app for booking home services in Guatemala, I work on both.</p>
+  <ul>
+    <li data-t="e1">React Native app, live on the App Store and Google Play</li>
+    <li data-t="e2">API and back office with NestJS and Next.js</li>
+    <li data-t="e3">AWS infrastructure, defined as code with CDK</li>
+  </ul>
+  <p class="where"><span data-t="eW">Freelance work, live since 2026</span></p>
+  <div class="outs">
+    <a class="out" href="https://tazkyo.com/" target="_blank" rel="noopener" data-t="eL">Visit tazkyo.com</a>
+    <a class="out" href="https://apps.apple.com/gt/app/id6833298186" target="_blank" rel="noopener">App Store</a>
+    <a class="out" href="https://play.google.com/store/apps/details?id=com.tazkyo.mobile" target="_blank" rel="noopener">Google Play</a>
   </div>
+</div></div></section>
 
-  <!-- Application Logic -->
-  <script>
-    /**
-     * --------------------------------------------------------------------------
-     * DATA STORE (BILINGUAL)
-     * --------------------------------------------------------------------------
-     */
-    const DATA = {
-      en: {
-        nav: {
-          work: "Work",
-          process: "Process",
-          about: "About",
-          contact: "Contact"
-        },
-        hero: {
-          name: "Carlos Huit",
-          title: "Senior Software Engineer",
-          headline: "I build reliable, production-ready web systems.",
-          subheadline: "Full-stack engineer with 6+ years of experience delivering real-world software, focused on clarity, maintainability, and results.",
-          facts: [
-            "6+ years building production systems",
-            "Frontend & backend ownership",
-            "Experience with critical workflows and sensitive data"
-          ],
-          ctaPrimary: "View Work",
-          ctaSecondary: "Contact"
-        },
-        marquee: [
-          "Production-ready systems",
-          "Clear deliverables",
-          "Maintainable code",
-          "Reliable workflows",
-          "Long-term support"
-        ],
-        valueProps: [
-          {
-            title: "Production mindset",
-            desc: "I build software with real production constraints in mind — real users, real data, and real failure scenarios — reducing operational risk after delivery."
-          },
-          {
-            title: "Clear deliverables",
-            desc: "Defined scope, incremental deliveries, and validation checkpoints that reduce rework and align expectations from day one."
-          },
-          {
-            title: "Maintainable systems",
-            desc: "Readable code, clear structure, and practical documentation that lowers long-term maintenance costs."
-          }
-        ],
-        work: {
-          title: "Selected work",
-          intro: "Examples of systems I’ve worked on, focusing on real use cases and production challenges.",
-          cases: [
-            {
-              id: 0,
-              title: "Paggo – Financial Operations Backoffice Modules",
-              summary: "Set of critical backoffice modules developed for a financial platform, focused on automating operational workflows, reducing manual processes, and improving onboarding and risk management.",
-              image: "https://res.cloudinary.com/dpffdz8ho/image/upload/v1767133874/92c749v82t3/images/Screenshot_2025-12-30_at_4.31.08_PM_ethojc.png",
-              highlights: [
-                "Automated business onboarding with self-service flows",
-                "Workflow-driven review modules for legal and operational validation",
-                "Multi-warehouse (multi-location) management for inventory distribution",
-                "Operational tooling for sales and support teams",
-                "Retention and fraud review workflows with full traceability",
-                "Support for multi-branch business structures"
-              ],
-              impact: [
-                "Reduced business onboarding time from manual processes to under 7 minutes",
-                "Enabled businesses to self-onboard and start transacting without manual intervention",
-                "Improved visibility and follow-up of new business onboarding for sales and support teams",
-                "Centralized and structured legal document review processes",
-                "Provided clear tracking and resolution of retained transactions due to suspected fraud"
-              ],
-              stack: [
-                "TypeScript",
-                "Node.js",
-                "NestJS",
-                "React",
-                "PostgreSQL",
-                "MongoDB"
-              ],
-              confidentialityNote: "Screenshots are illustrative and do not contain real customer or transactional data due to confidentiality.",
-              link: "#"
-            },
-            {
-              id: 1,
-              title: "MarketMatch – AI-powered Marketplace for Leads & Calls",
-              summary: "End-to-end marketplace platform for buying and selling leads and calls, designed for publishers, advertisers, brokers, and affiliates. Includes private deal posting, onboarding workflows, traffic management, and advanced analytics.",
-              image: "https://res.cloudinary.com/dpffdz8ho/image/upload/v1767053316/92c749v82t3/images/mm-22_gproim.png",
-              highlights: [
-                "Private marketplace for lead and call deals",
-                "Multi-role system: publishers, advertisers, brokers",
-                "Integrated lead management and call routing systems",
-                "Advanced dashboards for traffic, revenue, and performance",
-                "Scalable architecture supporting high-volume traffic"
-              ],
-              impact: [
-                "Enabled monetization of inbound traffic through automated distribution",
-                "Reduced manual operations via workflow-based management",
-                "Improved visibility of performance and profitability across partners"
-              ],
-              stack: [
-                "TypeScript",
-                "Node.js",
-                "NestJS",
-                "React",
-                "PostgreSQL",
-                "MongoDB",
-                "Redis",
-                "AWS",
-                "Docker",
-                "Kubernetes"
-              ],
-              link: "https://marketmatch.ai/"
-            },
-            {
-              id: 2,
-              title: "Capital Valley Affiliates – Lead & Call Management Platform",
-              summary: "Traffic management platform focused on lead distribution and call routing, providing features similar to Leadspedia and Ringba for affiliates and traffic buyers.",
-              image: "https://res.cloudinary.com/dpffdz8ho/image/upload/v1767101348/92c749v82t3/images/Screenshot_2025-12-30_at_7.28.59_AM_e8pgkl.png",
-              highlights: [
-                "Lead management with ping and pre-ping logic",
-                "Call routing and traffic distribution engine",
-                "Affiliate-oriented reporting and profit tracking",
-                "Rule-based decision engine for traffic monetization",
-                "Operational dashboards for real-time monitoring"
-              ],
-              impact: [
-                "Optimized lead and call distribution based on business rules",
-                "Increased profitability through dynamic traffic routing",
-                "Provided operational visibility for affiliates and buyers"
-              ],
-              stack: [
-                "TypeScript",
-                "Node.js",
-                "NestJS",
-                "React",
-                "PostgreSQL",
-                "MongoDB",
-                "Redis",
-                "AWS",
-                "Docker",
-                "Kubernetes"
-              ],
-              link: "https://affiliates.capitalvalleytech.com/"
-            },
-          ]
-        },
-        process: {
-          title: "How I Work",
-          steps: [
-            { step: "01", title: "Understand the problem and constraints", desc: "Avoids building the wrong solution and reduces rework." },
-            { step: "02", title: "Define scope and expected deliverables", desc: "Ensures clarity on timelines, responsibilities, and acceptance criteria." },
-            { step: "03", title: "Build incrementally with frequent validation", desc: "Issues are detected early, not at the end of the project." },
-            { step: "04", title: "Deliver functional, documented software", desc: "Enables smooth handoff, future maintenance, and internal continuity." }
-          ]
-        },
-        tech: {
-          title: "Tech Stack",
-          primary: ["TypeScript", "JavaScript", "Python", "Node.js", "React", "React Native", "Angular", "SQL / NoSQL", "AWS"],
-          secondary: ["Docker", "Redis", "MongoDB", "PostgreSQL", "CI/CD", "Kubernetes", "NestJS", "Express"],
-          labels: { primary: "Primary stack", secondary: "Also worked with" }
-        },
-        skills: {
-          title: "Skills",
-          categories: [
-            { name: "Web Development", items: ["Frontend and backend development", "Modern web architectures", "API design"] },
-            { name: "Data & Systems", items: ["SQL and NoSQL databases", "Data modeling", "System reliability"] },
-            { name: "Professional Practices", items: ["Security-aware development", "Documentation", "Production support"] }
-          ]
-        },
-        about: {
-          title: "About",
-          text: "I’m a 28-year-old software engineer with over 6 years of experience working on real production systems. I enjoy solving concrete problems and building software that teams can trust and maintain over time."
-        },
-        contact: {
-          title: "Get in touch",
-          email: "jchuit.me@gmail.com",
-          linkedin: "https://linkedin.com/in/huit-carlos",
-          cvLabel: "Download CV (PDF)",
-          footerRights: "All rights reserved."
-        }
-      },
-      es: {
-        nav: {
-          work: "Proyectos",
-          process: "Proceso",
-          about: "Sobre mí",
-          contact: "Contacto"
-        },
-        hero: {
-          name: "Carlos Huit",
-          title: "Desarrollador de Software Senior",
-          headline: "Construyo sistemas web confiables y listos para producción.",
-          subheadline: "Desarrollador full stack con más de 6 años de experiencia entregando software real, enfocado en claridad, mantenibilidad y resultados.",
-          facts: [
-            "Más de 6 años construyendo sistemas productivos",
-            "Responsabilidad completa frontend y backend",
-            "Experiencia en flujos críticos y manejo de datos sensibles"
-          ],
-          ctaPrimary: "Ver Proyectos",
-          ctaSecondary: "Contactar"
-        },
-        marquee: [
-          "Sistemas listos para producción",
-          "Entregables claros",
-          "Código mantenible",
-          "Flujos confiables",
-          "Soporte a largo plazo"
-        ],
-        valueProps: [
-          {
-            title: "Mentalidad de producción",
-            desc: "Desarrollo software considerando restricciones reales — usuarios, datos y fallos reales — reduciendo riesgos operativos tras la entrega."
-          },
-          {
-            title: "Entregables claros",
-            desc: "Alcance definido, entregas incrementales y validaciones que reducen retrabajo y alinean expectativas desde el inicio."
-          },
-          {
-            title: "Sistemas mantenibles",
-            desc: "Código legible, estructura clara y documentación práctica que reduce costos de mantenimiento a largo plazo."
-          }
-        ],
-        work: {
-          title: "Proyectos destacados",
-          intro: "Ejemplos de sistemas en los que he trabajado, enfocados en casos reales y retos de producción.",
-          cases: [
-            {
-              id: 0,
-              title: "Paggo – Módulos de Backoffice para Operaciones Financieras",
-              summary: "Conjunto de módulos críticos de backoffice desarrollados para una plataforma financiera, enfocados en la automatización de flujos operativos, reducción de procesos manuales y mejora del onboarding y gestión de riesgo.",
-              image: "https://res.cloudinary.com/dpffdz8ho/image/upload/v1767133874/92c749v82t3/images/Screenshot_2025-12-30_at_4.31.08_PM_ethojc.png",
-              highlights: [
-                "Onboarding automatizado de negocios mediante flujos de autoservicio",
-                "Módulos de revisión basados en flujos para validación legal y operativa",
-                "Gestión de multibodegas para la distribución de inventario",
-                "Herramientas operativas para equipos de ventas y soporte",
-                "Flujos de revisión de transacciones retenidas y fraude con trazabilidad",
-                "Soporte para estructuras de negocios con múltiples sucursales"
-              ],
-              impact: [
-                "Reducción del tiempo de onboarding de negocios a menos de 7 minutos",
-                "Habilitación de auto-onboarding para que los negocios comiencen a transaccionar sin intervención manual",
-                "Mejor seguimiento y control del proceso de onboarding para equipos de ventas y soporte",
-                "Centralización y ordenamiento de la revisión de documentos legales",
-                "Seguimiento claro y gestión efectiva de transacciones retenidas por sospecha de fraude"
-              ],
-              stack: [
-                "TypeScript",
-                "Node.js",
-                "NestJS",
-                "React",
-                "PostgreSQL",
-                "MongoDB"
-              ],
-              confidentialityNote: "Las imágenes mostradas son ilustrativas y no contienen datos reales de clientes o transacciones por motivos de confidencialidad.",
-              link: "#"
-            },
-            {
-              id: 1,
-              title: "MarketMatch – Marketplace potenciado para Leads y Llamadas",
-              summary: "Plataforma marketplace de punta a punta para la compra y venta de leads y llamadas, dirigida a publishers, advertisers, brokers y afiliados. Incluye publicación privada de negocios, flujos de onboarding, gestión de tráfico y analítica avanzada.",
-              image: "https://res.cloudinary.com/dpffdz8ho/image/upload/v1767053316/92c749v82t3/images/mm-22_gproim.png",
-              highlights: [
-                "Marketplace privado para negocios de leads y llamadas",
-                "Sistema multi-rol: publishers, advertisers y brokers",
-                "Gestión integrada de leads y ruteo de llamadas",
-                "Dashboards avanzados de tráfico, ingresos y rendimiento",
-                "Arquitectura escalable para alto volumen de tráfico"
-              ],
-              impact: [
-                "Monetización automatizada de tráfico entrante",
-                "Reducción de operaciones manuales mediante flujos de trabajo",
-                "Mayor visibilidad de rendimiento y rentabilidad entre partners"
-              ],
-              stack: [
-                "TypeScript",
-                "Node.js",
-                "NestJS",
-                "React",
-                "PostgreSQL",
-                "MongoDB",
-                "Redis",
-                "AWS",
-                "Docker",
-                "Kubernetes"
-              ],
-              link: "https://marketmatch.ai/"
-            },
-            {
-              id: 2,
-              title: "Capital Valley Affiliates – Plataforma de gestión de Leads y Llamadas",
-              summary: "Plataforma de gestión de tráfico enfocada en la distribución de leads y ruteo de llamadas, con funcionalidades similares a Leadspedia y Ringba para afiliados y compradores de tráfico.",
-              image: "https://res.cloudinary.com/dpffdz8ho/image/upload/v1767101348/92c749v82t3/images/Screenshot_2025-12-30_at_7.28.59_AM_e8pgkl.png",
-              highlights: [
-                "Gestión de leads con lógica de ping y pre-ping",
-                "Motor de ruteo de llamadas y distribución de tráfico",
-                "Reportería orientada a afiliados y control de rentabilidad",
-                "Motor de reglas para monetización de tráfico",
-                "Dashboards operativos en tiempo real"
-              ],
-              impact: [
-                "Optimización de la distribución de leads y llamadas",
-                "Incremento de rentabilidad mediante ruteo dinámico",
-                "Visibilidad operativa para afiliados y compradores"
-              ],
-              stack: [
-                "TypeScript",
-                "Node.js",
-                "NestJS",
-                "React",
-                "PostgreSQL",
-                "MongoDB",
-                "Redis",
-                "AWS",
-                "Docker",
-                "Kubernetes"
-              ],
-              link: "https://affiliates.capitalvalleytech.com/"
-            },
-          ]
-        },
-        process: {
-          title: "Cómo trabajo",
-          steps: [
-            { step: "01", title: "Entiendo el problema y sus restricciones", desc: "Evita construir la solución incorrecta y reduce retrabajo." },
-            { step: "02", title: "Defino alcance y entregables esperados", desc: "Asegura claridad en tiempos, responsabilidades y criterios de aceptación." },
-            { step: "03", title: "Desarrollo incremental con validaciones frecuentes", desc: "Los problemas se detectan temprano, no al final." },
-            { step: "04", title: "Entrego software funcional y documentado", desc: "Facilita la entrega, el mantenimiento futuro y la continuidad interna." }
-          ]
-        },
-        tech: {
-          title: "Tech Stack",
-          primary: ["TypeScript", "JavaScript", "Python", "Node.js", "React", "React Native", "Angular", "SQL / NoSQL", "AWS"],
-          secondary: ["Docker", "Redis", "MongoDB", "PostgreSQL", "CI/CD", "Kubernetes", "NestJS", "Express"],
-          labels: { primary: "Stack principal", secondary: "También he trabajado con" }
-        },
-        skills: {
-          title: "Habilidades",
-          categories: [
-            { name: "Desarrollo Web", items: ["Desarrollo frontend y backend", "Arquitecturas web modernas", "Diseño de APIs"] },
-            { name: "Datos y Sistemas", items: ["Bases de datos SQL y NoSQL", "Modelado de datos", "Confiabilidad del sistema"] },
-            { name: "Prácticas Profesionales", items: ["Desarrollo con enfoque en seguridad", "Documentación técnica", "Soporte a producción"] }
-          ]
-        },
-        about: {
-          title: "Sobre mí",
-          text: "Soy un desarrollador de software de 28 años con más de 6 años de experiencia trabajando en sistemas productivos. Me gusta resolver problemas reales y construir software confiable y mantenible en el tiempo."
-        },
-        contact: {
-          title: "Contacto",
-          email: "jchuit.me@gmail.com",
-          linkedin: "https://linkedin.com/in/huit-carlos",
-          cvLabel: "Descargar CV (PDF)",
-          footerRights: "Todos los derechos reservados."
-        }
+<section class="step" data-shape="bots"><div class="wrap"><div class="txt">
+  <h2 data-t="dT">AI agents</h2>
+  <p data-t="dP">Agents help me ship faster, but speed is worth nothing if the code breaks. That's why every stage has tests, review and human approval.</p>
+  <ul>
+    <li data-t="d1">A harness where agents plan, code, test and review</li>
+    <li data-t="d2">Loops that fix and review again until everything passes</li>
+    <li data-t="d3">Evals to compare one version with another</li>
+  </ul>
+  <p class="where"><span data-t="dW">In my daily work</span></p>
+</div></div></section>
+
+<section class="plain" id="experience" data-shape="rest"><div class="wrap">
+  <h2 data-t="expT">Experience</h2>
+  <div class="jobs">
+    <article class="job"><div><h3><a href="https://www.vana.gt/" target="_blank" rel="noopener">Vana</a></h3><p class="role">Backend Software Engineer</p><time data-t="j1d">2026 - Present</time></div>
+      <div><p class="what" data-t="j1">Backend for credit and buy now, pay later products.</p><ul class="did"><li data-t="j1_1">Credit origination and user sign-up</li><li data-t="j1_2">Card payments, recurring payments and settlements</li><li data-t="j1_3">REST APIs that other teams build on</li><li data-t="j1_4">Development with AI agents and evals</li></ul></div>
+      <ul class="tech"><li>TypeScript</li><li>AWS</li><li>Serverless</li><li data-t="j1t">Event-driven</li><li>DDD</li></ul></article>
+    <article class="job"><div><h3><a href="https://www.paggo.com/" target="_blank" rel="noopener">Paggo</a></h3><p class="role">Senior Full-Stack Engineer</p><time>2024 - 2025</time></div>
+      <div><p class="what" data-t="j2">Payments platform in Guatemala, where I also took on technical leadership.</p><ul class="did"><li data-t="j2_1">Self-service onboarding with automatic document review</li><li data-t="j2_2">Merchant settlements and accounts payable</li><li data-t="j2_3">Review of suspicious transactions, with an audit trail</li><li data-t="j2_4">Back office for operations, sales and support</li></ul></div>
+      <ul class="tech"><li>Node.js</li><li>NestJS</li><li>React</li><li>React Native</li><li>PostgreSQL</li><li>AWS</li></ul></article>
+    <article class="job"><div><h3>EasyGo</h3><p class="role">Full-Stack Engineer</p><time>2023 - 2024</time></div>
+      <div><p class="what" data-t="j3">Software company with projects for clients in several industries.</p><ul class="did"><li data-t="j3_1">Payment gateway integrations for online stores</li><li data-t="j3_2">Insurance platform</li><li data-t="j3_3">Modules for a telecom company</li><li data-t="j3_4">Maintenance and upgrades of legacy systems</li></ul></div>
+      <ul class="tech"><li>Node.js</li><li>Java</li><li>React</li><li>Angular</li><li>SQL Server</li></ul></article>
+    <article class="job"><div><h3>Capital Valley Tech</h3><p class="role">Full-Stack Engineer</p><time>2019 - 2023</time></div>
+      <div><p class="what" data-t="j4">Where I started as a junior and grew into the engineer I am today.</p><ul class="did"><li data-t="j4_1">End-to-end systems, backend and frontend</li><li data-t="j4_2">New microservices system, with Kafka</li><li data-t="j4_3">Complex SQL ETLs and data analysis</li><li data-t="j4_4">Third-party integrations and legacy modernization</li></ul></div>
+      <ul class="tech"><li>Node.js</li><li>NestJS</li><li>Python</li><li>React</li><li>PostgreSQL</li><li>Docker</li><li>Kubernetes</li></ul></article>
+  </div>
+  <div class="stack">
+    <h2 data-t="stT">Tools</h2>
+    <dl>
+      <div><dt data-t="s1">Languages</dt><dd>TypeScript, JavaScript, Python, Go, Java</dd></div>
+      <div><dt>Backend</dt><dd data-t="s2">Node.js, NestJS, REST APIs, microservices, Kafka</dd></div>
+      <div><dt data-t="s3">Web and mobile</dt><dd>React, Next.js, Angular, Tailwind CSS, React Native</dd></div>
+      <div><dt data-t="s4">Data</dt><dd>PostgreSQL, MySQL, SQL Server, MongoDB, DynamoDB, Redis</dd></div>
+      <div><dt data-t="s5">Infrastructure</dt><dd>AWS, CDK, Docker, Kubernetes, CI/CD</dd></div>
+      <div><dt data-t="s6">AI</dt><dd data-t="s6d">Claude Code, agent harnesses, evals, LLMs in production</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section class="contact" id="contact" data-shape="chat"><div class="wrap">
+  <h2 data-t="ctT">Let's talk</h2>
+  <a class="mail" href="mailto:jchuit.me@gmail.com">jchuit.me@gmail.com</a>
+  <div class="foot">
+    <a href="https://www.linkedin.com/in/huit-carlos" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/CarlosHuit" target="_blank" rel="noopener">GitHub</a>
+    <span data-t="foot">Guatemala City</span>
+  </div>
+</div></section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+/* Language. English lives in the HTML; each data-t key needs its Spanish text here. */
+const ES={
+  skip:'Ir al contenido',menu:'Menú',navWork:'Qué construyo',navExp:'Experiencia',navContact:'Contacto',
+  lead:'Hola, soy Carlos. Llevo más de 7 años desarrollando software, desde pagos con tarjeta y marketplaces hasta apps móviles. Ahora también trabajo con IA, y eso me permite entregar más rápido y resolver problemas más grandes.',
+  ctaWork:'Ver qué construyo',ctaContact:'Escríbeme',
+  aT:'Pagos',
+  aP:'Un error en pagos le cuesta dinero a alguien. Por eso construyo para que un cobro no se duplique, no se pierda y siempre se pueda rastrear.',
+  a1:'Pagos con tarjeta, con autorización, captura y 3D Secure',
+  a2:'Cargos recurrentes, integrados con procesadores de pago',
+  a3:'Liquidaciones a comercios y revisión de transacciones sospechosas',
+  bT:'Onboarding',
+  bP:'Un registro lento hace perder clientes. Cuando estuve en Paggo, logramos que el onboarding de un negocio pasara de medio día, en el mejor de los casos, a menos de 7 minutos.',
+  b1:'KYC con un LLM en producción que lee y revisa documentos',
+  b2:'Autoservicio, desde el registro hasta cobrar con POS o links de pago',
+  b3:'Herramientas de revisión para los equipos legal y de operaciones',
+  cT:'Marketplaces',
+  cP:'Un marketplace tiene que funcionar para los dos lados. Desarrollé gran parte de MarketMatch, donde publishers, anunciantes y brokers compran y venden leads y llamadas.',
+  c1:'Alrededor de 24 microservicios, la mayoría en Node.js, conectados con Kafka',
+  c2:'Enrutamiento de leads y llamadas',
+  c3:'Usuarios, permisos y dashboards de tráfico e ingresos',
+  eT:'Apps móviles',
+  eP:'La app es lo que la gente ve, pero necesita todo lo que hay detrás. En Tazkyo, una app para pedir servicios del hogar en Guatemala, trabajo en las dos partes.',
+  e1:'App en React Native, publicada en App Store y Google Play',
+  e2:'API y backoffice con NestJS y Next.js',
+  e3:'Infraestructura en AWS, definida como código con CDK',
+  dT:'Agentes de IA',
+  dP:'Con agentes entrego más rápido, pero la velocidad no sirve si el código falla. Por eso cada etapa lleva pruebas, revisión y aprobación humana.',
+  d1:'Un harness donde los agentes planifican, programan, prueban y revisan',
+  d2:'Loops que corrigen y vuelven a revisar hasta que todo pasa',
+  d3:'Evals para comparar una versión con otra',
+  at1:'En',
+  and:'y, como freelance, en',
+  at2:'En',
+  cW:'Trabajo freelance para Capital Valley Tech',
+  cL:'Visitar marketmatch.ai',
+  eW:'Trabajo freelance, disponible desde 2026',
+  eL:'Visitar tazkyo.com',
+  dW:'En mi trabajo diario',
+  expT:'Experiencia',
+  j1:'Backend de productos de crédito y compra ahora, paga después.',
+  j1d:'2026 - Presente',
+  j1_1:'Originación de créditos y registro de usuarios',
+  j1_2:'Pagos con tarjeta, cargos recurrentes y liquidaciones',
+  j1_3:'APIs REST que usan otros equipos',
+  j1_4:'Desarrollo con agentes de IA y evals',
+  j1t:'Eventos',
+  j2:'Plataforma de pagos en Guatemala, donde también tuve un rol de liderazgo técnico.',
+  j2_1:'Onboarding por autoservicio, con revisión automática de documentos',
+  j2_2:'Liquidaciones a comercios y cuentas por pagar',
+  j2_3:'Revisión de transacciones sospechosas, con trazabilidad',
+  j2_4:'Backoffice para operaciones, ventas y soporte',
+  j3:'Empresa de software, con proyectos para clientes de distintas industrias.',
+  j3_1:'Integración de pasarelas de pago para comercio electrónico',
+  j3_2:'Plataforma de seguros',
+  j3_3:'Módulos para una empresa de telecomunicaciones',
+  j3_4:'Mantenimiento y mejora de sistemas heredados',
+  j4:'Donde empecé como junior y me formé como ingeniero.',
+  j4_1:'Sistemas completos, de backend y frontend',
+  j4_2:'Sistema nuevo de microservicios, con Kafka',
+  j4_3:'ETL complejos en SQL y análisis de datos',
+  j4_4:'Integraciones externas y modernización de sistemas heredados',
+  stT:'Herramientas',s1:'Lenguajes',s2:'Node.js, NestJS, APIs REST, microservicios, Kafka',s3:'Web y mobile',s4:'Datos',s5:'Infraestructura',s6:'IA',s6d:'Claude Code, harness de agentes, evals, LLM en producción',
+  ctT:'Hablemos',foot:'Ciudad de Guatemala'
+};
+const meta=document.querySelector('meta[name=description]');
+const DESC={en:meta.content,es:'Senior Full-Stack Engineer y AI Product Builder en Guatemala. Pagos, onboarding, marketplaces y agentes de IA.'};
+const nodes=[...document.querySelectorAll('[data-t]')];
+const EN=Object.fromEntries(nodes.map(n=>[n.dataset.t,n.textContent]));
+const saved=()=>{try{return localStorage.getItem('lang')}catch{return null}};
+const save=v=>{try{localStorage.setItem('lang',v)}catch{}};
+const setLang=l=>{
+  const T=l==='es'?ES:EN,o=l==='es'?'en':'es',b=$('lang');
+  for(const n of nodes)n.textContent=T[n.dataset.t]??EN[n.dataset.t];
+  document.documentElement.lang=l;meta.content=DESC[l];
+  flush();b.setAttribute('aria-label',o==='es'?'Español':'English');b.hreflang=o;b.href='?lang='+o;
+};
+/* Every letter carries its own blank space on the left, and in large titles it shows. Pull each title back by that much. */
+const flush=()=>{
+  const m=document.createElement('canvas').getContext('2d');m.font='500 200px Geist, Helvetica, Arial, sans-serif';
+  const gap=c=>-m.measureText(c).actualBoundingBoxLeft/200;
+  for(const e of document.querySelectorAll('h1>span,h2,h3')){
+    const px=parseFloat(getComputedStyle(e).fontSize);
+    e.style.marginLeft=(1.3/px-gap(e.textContent.trim()[0])).toFixed(4)+'em'; // 1.3px is the same space in body text
+  }
+};
+document.fonts.load('500 40px Geist').then(flush,flush);
+const valid=v=>v==='es'||v==='en'?v:null;
+setLang(valid(new URLSearchParams(location.search).get('lang'))||valid(saved())||(navigator.language.startsWith('es')?'es':'en'));
+$('lang').addEventListener('click',e=>{
+  e.preventDefault();const l=e.currentTarget.hreflang;setLang(l);save(l);
+  history.replaceState(null,'','?lang='+l+location.hash);
+});
+
+const bar=$('bar'),menu=$('menu');
+const toggle=o=>{bar.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)};
+menu.addEventListener('click',()=>toggle(!bar.classList.contains('open')));
+$('nav').addEventListener('click',()=>toggle(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
+
+/* The dot field. The same 2,560 dots take a different shape in each section. */
+const cv=$('field'),cx=cv.getContext('2d');
+const COLS=64,ROWS=40,N=COLS*ROWS,TAU=Math.PI*2;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const P=new Float32Array(N*5),T=new Float32Array(N*5); // x y z alpha warm
+const seed=Float32Array.from({length:N},(_,i)=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)});
+const seed2=Float32Array.from({length:N},(_,i)=>{const s=Math.sin(i*269.5+183.3)*43758.5453;return s-Math.floor(s)});
+const put=(i,x,y,z,a,w)=>{const k=i*5;T[k]=x;T[k+1]=y;T[k+2]=z;T[k+3]=a;T[k+4]=w};
+const seg=(px,py,ax,ay,bx,by)=>{const dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy)));return Math.hypot(px-ax-t*dx,py-ay-t*dy)};
+
+// Pixel art, 19 x 17. o outline, - fill, E eye, S smile, h accessory (it lights up when the agent works).
+const BUST=['.......ooooo.......','...ooooooooooooo...','..oo-----------oo..'];
+const BOTS=[[ // planner, with a hard hat
+'......hhhhhhh......','....hhhhhhhhhhh....','...hhhhhhhhhhhhh...','...hhhhhhhhhhhhh...','.hhhhhhhhhhhhhhhhh.',
+'...o-----------o...','...o--EE---EE--o...','...o--EE---EE--o...','...o--EE---EE--o...','...o-----------o...',
+'...o--S-----S--o...','...o---SSSSS---o...','...o-----------o...','....ooooooooooo....',...BUST],
+[ // developer, with headphones
+'.....hhhhhhhhh.....','...hh.........hh...','..h.............h..','..h.ooooooooooo.h..','..ho-----------oh..',
+'..ho-----------oh..','.hho--EE---EE--ohh.','.hho--EE---EE--ohh.','.hho--EE---EE--ohh.','.hho-----------ohh.',
+'...o--S-----S--o...','...o---SSSSS---o...','...o-----------o...','....ooooooooooo....',...BUST],
+[ // QA, holding a magnifying glass
+'........ooo........','.........o.........','.........o.........','....ooooooooooo....','...o-----------o...',
+'...o-----------o...','...o--EE---EE--o...','...o--EE---EE--o...','...o--EE---EE-hhh..','...o---------h---h.',
+'...o--S-----Sh---h.','...o---SSSSS-h---h.','...o----------hhh..','....oooooooooo.h...','.......ooooo...h...',
+'...ooooooooooooh...',BUST[2]]];
+const CODE=[[2,3,9],[4,5,17],[6,7,20],[8,7,14],[10,5,11],[12,3,6]]; // row, from, to
+const SCREENS=[ // 29 x 15, each returns [ink, moment it appears]
+  (c,r)=>{ // system diagram
+    const box=(l,o,w,h)=>c>=l&&c<=l+w&&r>=o&&r<=o+h&&(c===l||c===l+w||r===o||r===o+h);
+    if(box(11,2,6,3))return[1,.05];
+    if(c===14&&r===6)return[1,.3];
+    if(r===7&&c>=5&&c<=23)return[1,.3+Math.abs(c-14)*.025];
+    if((c===5||c===23)&&r===8)return[1,.58];
+    if(box(2,9,6,3))return[1,.65];
+    if(box(20,9,6,3))return[1,.85];
+    return[0,0];
+  },
+  (c,r)=>{ // code
+    const n=CODE.findIndex(l=>l[0]===r);if(n<0)return[0,0];
+    const [,l,e]=CODE[n];
+    return c>=l&&c<=e&&c!==l+4?[1,(n+(c-l)/(e-l+1))/6]:[0,0];
+  },
+  (c,r)=>{ // test list with check marks
+    const n=Math.floor((r-1)/4),y=(r-1)%4;if(n<0||n>2)return[0,0];
+    if(y===1&&c===7||y===2&&(c===6||c===4)||y===3&&c===5)return[2,.2+n*.32];
+    return y===2&&c>=11&&c<=[24,20,23][n]?[1,.04+n*.32]:[0,0];
+  }
+];
+const FLOW=.4,GAP=1.65; // belt speed and distance between pieces
+const smooth=q=>{q=Math.max(0,Math.min(1,q));return q*q*(3-2*q)};
+const near=(x,t)=>{const d=(((-1.9+t*FLOW-x)%GAP)+GAP)%GAP;return d>GAP/2?d-GAP:d}; // nearest piece, from this point of the belt
+const pass=(id,t)=>near((id-1)*1.1,t);
+const ROLES=['Planner','Dev','QA'],GATES=[-.55,.55,1.53]; // a person approves the piece at each gate
+
+const SHAPES={
+  product(t){ // a whole product: a database and an API feeding a web app and a phone
+    let n=0;const beat=t*1.3;
+    for(let k=0;k<1232;k++){ // web app, 44 x 28
+      const c=k%44,r=(k/44)|0,x=(c-21.5)*.0442,y=-.3+(r-13.5)*.0437,side=c===0||c===43,flat=r===0||r===27;
+      let a=.13,warm=0;
+      if(side||flat)a=side&&flat?0:.8;
+      else if(r===2&&(c===2||c===4||c===6)){a=1;warm=c===2?1:0}
+      else if(r===4||c===10&&r>4)a=.34;
+      else if(c>1&&c<8&&r>6&&r<19&&(r-7)%3===0)a=(r-7)/3===Math.floor(t*.35)%4?1:.45;
+      else if(r===7&&c>12&&c<25)a=.95;
+      else if(r===9&&c>12&&c<20)a=.45;
+      else if(c>12&&c<41&&(c-13)%4<3){
+        const b=((c-13)/4)|0,high=4.5+4*Math.sin(t*.8+b*.9)+3*Math.sin(t*.5-b*1.7);
+        if(r<26&&r>=25-high){a=1;warm=b===Math.floor(beat)%7?1:0}
       }
+      if(x>.69&&y>-.3&&y<.75)a=0; // hidden behind the phone
+      put(n++,x,y,0,a,warm);
+    }
+    for(let k=0;k<405;k++){ // phone, 15 x 27
+      const c=k%15,r=(k/15)|0,side=c===0||c===14,flat=r===0||r===26;
+      let a=.15,warm=0;
+      if(side||flat)a=side&&flat?0:.95;
+      else if(r===2&&c>5&&c<9)a=.7;
+      else if(Math.hypot(c-7,r-7)<2.6){a=1;warm=1}
+      else if((r===12||r===15||r===18)&&(c===2||c===3||c>4&&c<[13,11,12][(r-12)/3]))a=(r-12)/3===Math.floor(t*.9)%3?1:.55;
+      else if((r===22||r===23)&&c>2&&c<12){a=1;warm=Math.sin(t*1.8)>0?1:0}
+      put(n++,.98+(c-7)*.0357,.22+(r-13)*.0369,-.16,a,warm);
+    }
+    for(let k=0;k<437;k++){ // database: a lid, three bands and two walls, drawn on the curves themselves
+      const RX=.36,RY=.1,top=.52,gap=.145;let x,y,a=.95,warm=0;
+      if(k<72){const g=k/72*TAU;x=RX*Math.cos(g);y=top+RY*Math.sin(g)}
+      else if(k<195){const m=((k-72)/41)|0,g=((k-72)%41)/40*Math.PI;x=RX*Math.cos(g);y=top+gap*(m+1)+RY*Math.sin(g);warm=m===2-Math.floor(beat)%3?1:0}
+      else if(k<225){const m=k-195;x=m%2?RX:-RX;y=top+((m>>1)+1)/16*gap*3}
+      else{const m=k-225,g=(m%19)/18*2-1,q=(m/19)|0;x=g*RX*.9;y=top+RY*Math.sqrt(1-g*g*.81)+.03+q*.0375;a=q<11?.2:0}
+      put(n++,-.92+x,y,0,a,warm);
+    }
+    for(let k=0;k<285;k++){ // API, 19 x 15, a pair of braces
+      const c=k%19,r=(k/19)|0,side=c===0||c===18,flat=r===0||r===14,b=Math.abs(r-7);
+      const brace=b===4&&(c===5||c===6||c===12||c===13)||b>0&&b<4&&(c===4||c===14)||b===0&&(c===3||c===15);
+      const dot=r===7&&(c===7||c===9||c===11);
+      put(n++,-.02+(c-9)*.0333,.76+(r-7)*.0357,0,side&&flat?0:side||flat?.8:brace||dot?1:.14,dot&&(c-7)/2===Math.floor(beat*2)%3?1:0);
+    }
+    for(let k=0;n<N;k++){ // data moving between them
+      const lane=(k%2-.5)*.03,go=(from,count,len)=>((k-from)/count+t*.2/len)%1,pulse=q=>Math.pow(.5+.5*Math.sin((q-t*.25)*TAU),4);
+      let x,y,q;
+      if(k<36){q=go(0,36,.23);x=-.55+q*.21;y=.76+lane}
+      else if(k<72){q=go(36,36,.23);x=-.02+lane;y=.49-q*.17}
+      else{q=go(72,129,.76);const d=q*.79;x=d<.68?.3+d:.98+lane;y=d<.68?.86+lane:.86-(d-.68)}
+      const g=pulse(q);put(n++,x,y,0,.35+.65*g,g>.5?1:0);
+    }
+  },
+  card(t){
+    const scan=((t*.32)%1.7)-.35;
+    for(let i=0;i<N;i++){
+      const u=(i%COLS)/(COLS-1),v=((i/COLS)|0)/(ROWS-1);
+      const x=(u-.5)*2.3,y=(v-.5)*1.42;
+      const cornerX=Math.max(0,Math.abs(x)-1.03),cornerY=Math.max(0,Math.abs(y)-.59);
+      const inside=Math.hypot(cornerX,cornerY)<.125;
+      const chip=u>.09&&u<.21&&v>.33&&v<.54;
+      const digits=v>.66&&v<.73&&u>.08&&u<.92&&((u-.08)/.21%1)<.76;
+      const label=v>.82&&v<.88&&u>.08&&u<.4;
+      const rings=Math.min(Math.abs(Math.hypot(u-.78,(v-.2)*.62)-.055),Math.abs(Math.hypot(u-.86,(v-.2)*.62)-.055))<.013;
+      const shine=Math.max(0,1-Math.abs(u+v*.25-scan)*7);
+      put(i,x,y,0,inside?(chip||digits||rings?1:label?.75:.2)+shine*.6:0,chip?1:shine*.25);
+    }
+  },
+  doc(t){
+    const done=Math.min(1,(t*.3)%1.9),read=done*1.05;
+    for(let i=0;i<N;i++){
+      const u=((i/COLS)|0)/(ROWS-1),v=(i%COLS)/(COLS-1),x=(u-.5)*1.42,y=(v-.5)*2.1;
+      const edge=u<.03||u>.97||v<.02||v>.98;
+      const photo=u>.12&&u<.36&&v>.09&&v<.24;
+      const row=Math.floor((v-.32)/.072),line=v>.32&&v<.68&&((v-.32)/.072%1)<.42&&u>.12&&u<(row%3===2?.6:.88);
+      const head=u>.44&&u<.88&&(v>.1&&v<.13||v>.17&&v<.2);
+      const d=Math.min(seg(u,v*1.48,.6,1.2,.69,1.3),seg(u,v*1.48,.69,1.3,.87,1.06));
+      const tick=d<.028&&done>=1;
+      const beam=Math.max(0,1-Math.abs(v-read)*16)*(done<1?1:0);
+      const seen=v<read;
+      put(i,x,y,tick?.18:0,(tick?1:edge?.6:photo||line||head?(seen?1:.42):.13)+beam*.6,tick?1:beam);
+    }
+  },
+  shop(t){ // a storefront: striped awning, a door, and goods that sell one by one
+    const sold=Math.floor(t*.9)%4;
+    for(let i=0;i<N;i++){
+      const u=(i%COLS)/(COLS-1),v=((i/COLS)|0)/(ROWS-1);
+      let x=(u-.5)*2.2,y=(v-.5)*1.62,z=0,a=0,warm=0;
+      const inBox=(l,r,o,b)=>u>l&&u<r&&v>o&&v<b;
+      const frame=(l,r,o,b)=>inBox(l,r,o,b)&&!inBox(l+.024,r-.024,o+.036,b-.036);
+      const f=u*7,stripe=Math.min(6,Math.floor(f)),g=2*(f-stripe)-1,hem=.31+.085*Math.sqrt(Math.max(0,1-g*g));
+      if(v>.04&&v<hem){ // awning: narrow at the wall, wide and forward at the hem
+        const out=(v-.04)/.35;
+        x*=.86+.16*out;z=-.34*out;y+=out*.022*Math.sin(t*2.2+u*8);
+        a=1;warm=stripe%2?0:1;
+      }else if(v>=.3&&u>.08&&u<.92&&v<.95){
+        a=.17;
+        if(u<.105||u>.895)a=.7;
+        if(frame(.16,.6,.47,.8))a=.85;
+        for(let n=0;n<3;n++)if(inBox(.21+n*.125,.3+n*.125,.58,.73)){a=1;warm=n===sold?1:0;if(warm)z=-.12}
+        if(frame(.67,.84,.47,.99))a=.85;
+        if(inBox(.79,.812,.69,.735)){a=1;warm=1}
+      }else if(v>.96)a=.55;
+      put(i,x,y,z,a,warm);
+    }
+  },
+  phone(t){ // an app screen: a house, a list that fills in, and a button
+    const beat=(t%5)/5;
+    for(let i=0;i<N;i++){
+      const u=((i/COLS)|0)/(ROWS-1),v=(i%COLS)/(COLS-1),x=(u-.5)*1.08,y=(v-.5)*2.16;
+      const round=q=>Math.hypot(Math.max(0,Math.abs(x)-.54+q+.17),Math.max(0,Math.abs(y)-1.08+q+.17))<=.171;
+      const inBox=(l,r,o,b)=>u>l&&u<r&&v>o&&v<b;
+      let a=round(0)?.15:0,warm=0,z=0;
+      if(a&&!round(.045))a=.85;
+      if(inBox(.34,.66,.055,.085))a=.85;
+      const roof=y>-.76&&y<-.5&&Math.abs(x)<(y+.76)*1.12,wall=y>=-.5&&y<-.24&&Math.abs(x)<.2,door=y>-.41&&Math.abs(x)<.05;
+      if(roof||wall&&!door){a=1;warm=1;z=-.1-.03*Math.sin(t*1.6)}
+      for(let n=0;n<3;n++){
+        const o=.47+n*.105,on=beat>.1+n*.16;
+        if(inBox(.14,.28,o,o+.062)||inBox(.35,[.84,.7,.78][n],o+.015,o+.045))a=on?1:.32;
+      }
+      if(inBox(.14,.86,.83,.9)){a=beat>.62?1:.4;warm=beat>.62?1:0;z=beat>.62?-.08:0}
+      put(i,x,y,z,a,warm);
+    }
+  },
+  bots(t){ // a software factory that never stops: loose ideas come in, finished pieces go out
+    let from=0;
+    for(let id=0;id<3;id++){
+      const d=pass(id,t),on=Math.abs(d)<.5,done=Math.max(0,Math.min(1,(d+.5)/.9)),keep=1-smooth((d-.58)/.2),mx=(id-1)*1.1;
+      const map=BOTS[id],nod=Math.sin(t*(on?5:1.6)+id*2)*.01,shut=(t+id*1.3)%4.2<.13,look=Math.round(mouse.sx);
+      for(let k=0;k<323;k++){
+        const c=k%19,r=(k/19)|0,row=map[r];let q=row[c];
+        if(q==='E')q='-';
+        if(row[c-look]==='E'&&!(shut&&map[r+1][c-look]==='E'))q='E';
+        put(from+k,mx+(c-9)*.045,-.765+r*.045+(r<14?nod:0),0,q==='.'?0:q==='-'?.14:q==='o'?.62:1,on&&(q==='h'||q==='E'||q==='S')?1:0);
+      }
+      from+=323;
+      for(let k=0;k<435;k++){
+        const c=k%29,r=(k/29)|0,side=c===0||c===28,flat=r===0||r===14;
+        const [ink,when]=side||flat?[0,0]:SCREENS[id](c,r),drawn=ink&&when<=done;
+        put(from+k,mx+(c-14)*.0345,.015+r*.0345,0,side&&flat?0:side||flat?.8:drawn?.12+.88*keep:.12,drawn&&keep>.4&&(on||ink===2)?1:0);
+      }
+      from+=435;
+    }
+    for(let m=0;m<3;m++){ // the pieces take shape as they pass each desk
+      const x=-1.9+(t*FLOW+m*GAP)%(3*GAP),planned=smooth((x+1.4)/.5),built=smooth((x+.3)/.6),tested=smooth((x-.85)/.4);
+      const hop=GATES.reduce((h,g)=>h+Math.exp(-(((x-g)/.09)**2)),0)*.03;
+      const show=smooth((x+1.72)/.2)*smooth((1.68-x)/.2);
+      for(let k=0;k<25;k++){
+        const c=k%5-2,r=(k/5|0)-2,rim=Math.max(Math.abs(c),Math.abs(r))===2,i=from+k,loose=1-planned,g=.036*(1+tested*.12);
+        put(i,x+c*g+(seed[i]-.5)*.2*loose,.65-hop+r*g+Math.sin(t*3+seed2[i]*TAU)*.05*loose,0,show*(rim?1:.18+.82*Math.max(built,loose*.8)),1);
+      }
+      from+=25;
+    }
+    for(let k=0;k<160;k++)put(from+k,-1.6+(k%80)*.0405,k<80?.77:.865,0,.6,0); // belt
+    from+=160;
+    for(let k=0,n=N-from;k<n;k++){const q=(k/n+t*FLOW/3.2)%1;put(from+k,-1.6+q*3.2,.8175,0,Math.min(1,q*12,(1-q)*12)*.6,0)}
+  },
+  rest(t){
+    for(let i=0;i<N;i++){
+      const c=i%COLS,r=(i/COLS)|0;
+      put(i,(c/(COLS-1)-.5)*6.4,.9+.05*Math.sin(c*.3+t),(r/(ROWS-1))*4.6-1.6,0,0);
+    }
+  },
+  chat(t){ // two speech bubbles: one writes a message, the other is typing back
+    const beat=(t%6)/6,half=N/2,w=.8,h=.36;
+    for(let i=0;i<N;i++){
+      const reply=i>=half,k=i%half,u=(k%40)/39,v=((k/40)|0)/31;
+      const x=(u-.5)*2*w,y=-h+v*(2*h+.24);
+      const body=Math.hypot(Math.max(0,Math.abs(x)-w+.2),Math.max(0,Math.abs(y)-h+.2))<=.2;
+      const side=reply?-x:x; // the tails point to opposite sides
+      const tail=y>h-.03&&side>-.56&&side<-.56+(h+.22-y)*1.15;
+      let a=body||tail?.4:0,warm=0,lift=0;
+      if(body&&!reply){
+        const n=Math.floor((y+.22)/.16),on=n>=0&&n<3&&((y+.22)/.16)%1<.42&&x>-.6&&x<[.58,.5,.1][n];
+        const typed=(beat*2.6-n*.32)*1.2/.32-.6;
+        if(on&&x<typed){a=1;lift=-.05}
+      }
+      if(body&&reply)for(let d=0;d<3;d++){
+        const hop=Math.max(0,Math.sin(t*4.4-d*.75))*.1;
+        if(Math.hypot(x-(d-1)*.3,y+hop-.03)<.095){a=1;warm=1;lift=-.09}
+      }
+      const bob=Math.sin(t*.9+(reply?2:0))*.035;
+      put(i,x+(reply?.42:-.42),y+(reply?.42:-.5)+bob,(reply?-.16:.16)+lift,a,warm);
+    }
+  }
+};
+// tilt, sway, and where each shape sits: [rx, ry, sway, desktop x, y, size, phone x, y, size]
+const VIEW={
+  product:[.07,-.3,.16,.73,.5,.186,.5,.77,.355],
+  card:[.2,-.5,.4,.72,.5,.2,.5,.235,.3],
+  doc:[.08,-.42,.34,.72,.5,.185,.5,.245,.2],
+  shop:[.1,-.42,.34,.72,.5,.2,.5,.24,.31],
+  phone:[.08,.4,.36,.72,.5,.185,.5,.245,.195],
+  bots:[0,0,.015,.735,.44,.155,.5,.235,.283],
+  rest:[.2,0,0,.5,1.05,.4,.5,1.05,.72],
+  chat:[.06,-.32,.22,.72,.45,.18,.5,.31,.3]
+};
+let names=0,textEnd=0,W=0,H=0,phone=false,shape='product',time=0,last=0,raf=0;
+const cam={rx:.07,ry:-.3,x:.73,y:.5,s:.186},mouse={x:0,y:0,sx:0,sy:0,px:-999,py:-999};
+const secs=[...document.querySelectorAll('[data-shape]')];
+const COLORS=['#f2f0ea','#ffb08f'],LEVELS=7;
+
+const pickShape=()=>{
+  const mid=innerHeight*.55;let now=secs[0];
+  for(const s of secs)if(s.getBoundingClientRect().top<=mid)now=s;
+  bar.classList.toggle('solid',scrollY>40);
+  const id=now.closest('#experience,#contact')?now.id:now.id==='top'?'':'work';
+  for(const a of $('nav').children)a.classList.toggle('here',a.hash==='#'+id);
+  if(now.dataset.shape!==shape){shape=now.dataset.shape;if(calm.matches)still()}
+};
+const aim=()=>{
+  const v=VIEW[shape],o=phone?6:3,unit=phone?Math.min(W,H*.62):Math.min(W,H*1.75);
+  const wide=shape==='rest',flat=shape==='bots';
+  const s=v[o+2]*(wide?Math.max(W,H*.7):unit);
+  const y=phone&&shape==='product'?Math.max(v[o+1]*H,textEnd+s*.92+24):v[o+1]*H; // on phones the figure goes below the text
+  return{rx:v[0]+mouse.sy*(flat?0:wide?.05:.16),ry:v[1]+Math.sin(time*.45)*v[2]+mouse.sx*(flat?.05:.28),x:v[o]*W,y,s};
+};
+const step=(dt,jump)=>{
+  SHAPES[shape](time);
+  for(let i=0;i<N;i++){
+    const piece=shape==='bots'&&i>=2274; // the belt and its pieces move as one
+    const f=jump?1:1-Math.exp(-dt*(piece?14:2.6+seed[i]*4.2)),k=i*5;
+    for(let j=0;j<5;j++)P[k+j]+=(T[k+j]-P[k+j])*f;
+  }
+  const a=aim(),g=jump?1:1-Math.exp(-dt*3.2);
+  for(const k in a)cam[k]+=(a[k]-cam[k])*g;
+};
+const paint=()=>{
+  cx.clearRect(0,0,W,H);
+  const cX=Math.cos(cam.rx),sX=Math.sin(cam.rx),cY=Math.cos(cam.ry),sY=Math.sin(cam.ry),D=3.6;
+  const paths=Array.from({length:LEVELS*2},()=>new Path2D()),dot=Math.max(1.15,Math.min(cam.s/190,2.1))*(phone?1:shape==='bots'?1.4:shape==='product'?1.25:1);
+  for(let i=0;i<N;i++){
+    const k=i*5,al=P[k+3];if(al<.03)continue;
+    const x=P[k]*cY+P[k+2]*sY,z0=-P[k]*sY+P[k+2]*cY,y=P[k+1]*cX-z0*sX,z=P[k+1]*sX+z0*cX;
+    const p=D/(D+z);if(p<=0||p>6)continue;
+    let sx=cam.x+x*p*cam.s,sy=cam.y+y*p*cam.s;
+    const dx=sx-mouse.px,dy=sy-mouse.py,d=dx*dx+dy*dy;
+    if(d<14400){const m=Math.sqrt(d)||1,f=(1-m/120)**2*34;sx+=dx/m*f;sy+=dy/m*f}
+    if(sx<-6||sy<-6||sx>W+6||sy>H+6)continue;
+    const a=Math.min(1,al*Math.min(1.15,p)),r=dot*p*(.55+a*.75);
+    const path=paths[Math.min(LEVELS-1,(a*LEVELS)|0)+(P[k+4]>.45?LEVELS:0)];
+    path.moveTo(sx+r,sy);path.arc(sx,sy,r,0,TAU);
+  }
+  for(let b=0;b<paths.length;b++){
+    cx.globalAlpha=((b%LEVELS)+1)/LEVELS;cx.fillStyle=COLORS[b<LEVELS?0:1];cx.fill(paths[b]);
+  }
+  names+=((shape==='bots'?1:0)-names)*.08;
+  if(names>.02){ // role names under each station
+    cx.font=`500 ${phone?14:17}px Geist, Helvetica, Arial, sans-serif`;cx.textAlign='center';
+    const at=x=>cam.x+x*cY*D/(D-x*sY)*cam.s,line=cam.y+1.08*cam.s,R=phone?8:11;
+    const check=(x,y,r,k)=>{ // k goes from 0, waiting, to 1, approved
+      cx.globalAlpha=names*(.45+.55*k);cx.lineWidth=1.5;cx.strokeStyle=k>.5?COLORS[1]:'#a9a8a4';
+      cx.beginPath();cx.arc(x,y,r,0,TAU);cx.stroke();
+      if(k<=.01)return;
+      cx.globalAlpha=names*k;cx.fillStyle=COLORS[1];cx.beginPath();cx.arc(x,y,r*(.6+.4*k),0,TAU);cx.fill();
+      cx.strokeStyle='#0f1012';cx.lineWidth=r*.22;cx.lineCap=cx.lineJoin='round';
+      cx.beginPath();cx.moveTo(x-r*.42,y+r*.02);cx.lineTo(x-r*.1,y+r*.34);cx.lineTo(x+r*.46,y-r*.32);cx.stroke();
     };
-
-    /**
-     * --------------------------------------------------------------------------
-     * STATE & UTILS
-     * --------------------------------------------------------------------------
-     */
-    let currentLang = 'en';
-
-    function detectLanguage() {
-      const params = new URLSearchParams(window.location.search);
-      const lang = params.get('lang');
-      return lang === 'es' ? 'es' : 'en';
-    }
-
-    currentLang = detectLanguage();
-
-    function initTheme() {
-
-      if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-
-        document.documentElement.classList.add('dark');
-
-      } else {
-
-        document.documentElement.classList.remove('dark');
-
-      }
-
-    }
-
-    initTheme();
-
-    const icons = {
-      check: `<svg class="w-5 h-5 text-indigo-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`,
-      arrowRight: `<svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>`,
-      mail: `<svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>`,
-      linkedin: `<svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="2" fill="none"></circle></svg>`,
-      download: `<svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>`,
-      box: `<svg class="w-6 h-6 mb-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>`
-    };
-
-    function renderApp() {
-      const content = DATA[currentLang];
-      const app = document.getElementById('app');
-      const navLinks = document.getElementById('nav-links');
-      const langBtn = document.getElementById('lang-toggle');
-
-      // Update Nav
-      navLinks.innerHTML = `
-        <a href="#work" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">${content.nav.work}</a>
-        <a href="#process" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">${content.nav.process}</a>
-        <a href="#about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">${content.nav.about}</a>
-        <a href="#contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">${content.nav.contact}</a>
-      `;
-
-      langBtn.textContent = currentLang === 'en' ? 'ES' : 'EN';
-
-      document.getElementById('footer-rights').textContent = content.contact.footerRights;
-      document.getElementById('year').textContent = new Date().getFullYear();
-
-
-      app.innerHTML = `
-                <!-- Hero Section -->
-                <section class="min-h-[90vh] flex flex-col justify-center px-6 max-w-5xl mx-auto pt-10 pb-20">
-                    <div class="absolute top-20 right-0 w-64 h-64 bg-brand-light/10 dark:bg-brand-dark/10 rounded-full blur-3xl -z-10 animate-pulse"></div>
-                    <div class="absolute bottom-20 left-0 w-96 h-96 bg-brand-light/10 rounded-full blur-3xl -z-10"></div>
-                    <div class="flex flex-col-reverse md:flex-row items-center gap-10 md:gap-16">
-                        <div class="flex-1 space-y-6 text-center md:text-left">
-                            <div class="text-brand-light dark:text-brand-dark font-bold tracking-wider uppercase mb-2 text-sm" data-i18n="hero_title">
-                              ${content.hero.title}
-                            </div>
-                            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight">
-                                ${content.hero.headline}
-                            </h1>
-                            <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto md:mx-0">
-                                ${content.hero.subheadline}
-                            </p>
-                            <ul class="space-y-2 text-sm md:text-base text-slate-600 dark:text-slate-400 max-w-lg mx-auto md:mx-0 text-left pl-4 md:pl-0">
-                                ${content.hero.facts.map(fact => `<li class="flex items-start">${icons.check} <span>${fact}</span></li>`).join('')}
-                            </ul>
-                            <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                                <a href="#work" class="inline-flex items-center justify-center px-8 py-3 text-base font-semibold text-white bg-indigo-600 rounded hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-500/20 active:scale-95">
-                                    ${content.hero.ctaPrimary}
-                                </a>
-                                <a href="#contact" class="inline-flex items-center justify-center px-8 py-3 text-base font-semibold text-slate-700 dark:text-slate-200 bg-transparent border border-slate-300 dark:border-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-800 transition-all active:scale-95">
-                                    ${content.hero.ctaSecondary}
-                                </a>
-                            </div>
-                        </div>
-                        <div class="order-1 md:order-2 flex justify-center md:justify-end animate-fade-in-up" style="animation-delay: 0.2s;">
-                          <div class="relative w-64 h-64 md:w-80 md:h-80">
-                              <div class="absolute inset-0 bg-brand-light/20 dark:bg-brand-dark/20 rounded-2xl transform rotate-6 transition-transform hover:rotate-3 duration-500"></div>
-                              <div class="absolute inset-0 bg-gray-200 dark:bg-gray-800 rounded-2xl overflow-hidden shadow-2xl">
-                                <img src="https://media.licdn.com/dms/image/v2/D4E03AQGkCQXtAXpDJQ/profile-displayphoto-crop_800_800/B4EZszT3BmGoAQ-/0/1766092403760?e=1768435200&v=beta&t=m-evV6MhOWS7Sxe4CIkVZKEv_kM4vkG1PN7nFMSf4TM" alt="Carlos Huit" class="w-full h-full object-cover">
-                              </div>
-                          </div>
-                      </div>
-                    </div>
-                </section>
-
-                <!-- Marquee Banner -->
-                <section class="border-y border-slate-200 dark:border-slate-800 py-4 bg-white/50 dark:bg-slate-900/50 backdrop-blur overflow-hidden relative">
-                    <div class="flex w-[200%] animate-marquee whitespace-nowrap">
-                        <div class="flex items-center justify-around w-full">
-                             ${content.marquee.map(item => `<span class="text-sm font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mx-8 flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-indigo-500"></div> ${item}</span>`).join('')}
-                             ${content.marquee.map(item => `<span class="text-sm font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mx-8 flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-indigo-500"></div> ${item}</span>`).join('')}
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Value Proposition -->
-                <section class="py-24 px-6 max-w-5xl mx-auto">
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        ${content.valueProps.map((prop, i) => `
-                            <div class="p-6 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-500/30 transition-colors reveal-on-scroll" style="transition-delay: ${i * 100}ms">
-                                ${icons.box}
-                                <h3 class="text-lg font-bold mb-3 text-slate-900 dark:text-slate-100">${prop.title}</h3>
-                                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${prop.desc}</p>
-                            </div>
-                        `).join('')}
-                    </div>
-                </section>
-
-                <!-- Selected Work -->
-                <section id="work" class="py-24 bg-slate-100/50 dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
-                  <div class="max-w-5xl mx-auto px-6">
-                    <div class="mb-12 text-center md:text-left reveal-on-scroll">
-                        <h2 class="text-3xl font-bold mb-4">${content.work.title}</h2>
-                        <p class="text-slate-600 dark:text-slate-400 max-w-2xl">${content.work.intro}</p>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-
-                      ${
-                        content.work.cases.map((project, i) => {
-                        
-                          const title = project.title;
-                          const summary = project.summary;
-                          const btnText = currentLang === 'en' ? 'View Details' : 'Ver Detalles';
-                          
-                          return `
-                          <div onclick="openModal(${project.id})" class="group reveal cursor-pointer">
-                            <div class="relative overflow-hidden rounded-xl bg-gray-200 dark:bg-gray-800 aspect-video mb-6 border border-gray-200 dark:border-gray-800">
-                              <img src="${project.image}" alt="${title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                              <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                <span class="px-6 py-2 bg-white text-black font-bold text-sm rounded-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">${btnText}</span>
-                              </div>
-                            </div>
-                            <div class="flex flex-wrap gap-2 mb-3">
-                              ${
-                                project.stack
-                                  ?.slice(0,3)
-                                  ?.map(tech => {
-                                    return `<span class="text-xs font-mono px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-light-muted dark:text-dark-muted">${tech}</span>`;
-                                  })
-                                  ?.join('')
-                              }
-                            </div>
-                            <h3 class="text-2xl font-bold mb-2 group-hover:text-indigo-500 dark:group-hover:text-indigo-500 transition-colors">${title}</h3>
-                            <p class="text-light-muted dark:text-dark-muted leading-relaxed">${summary}</p>
-                          </div>
-                          `;
-
-                        }).join('')
-                      }
-
-                    </div>
-                  </div>
-                </section>
-
-                <!-- How I Work (Timeline) -->
-                <section id="process" class="py-24 max-w-5xl mx-auto px-6">
-                    <h2 class="text-3xl font-bold mb-12 text-center reveal-on-scroll">${content.process.title}</h2>
-                    <div class="space-y-12 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-300 before:to-transparent dark:before:via-slate-700">
-                        ${content.process.steps.map((step, i) => `
-                            <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group reveal-on-scroll">
-                                <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-950 bg-indigo-500 text-white font-bold text-xs shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-lg z-10">
-                                    ${step.step}
-                                </div>
-                                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 bg-white dark:bg-slate-900 rounded border border-slate-200 dark:border-slate-800 shadow-sm">
-                                    <h3 class="font-bold text-lg mb-2 text-slate-900 dark:text-slate-100">${step.title}</h3>
-                                    <p class="text-sm text-slate-600 dark:text-slate-400">${step.desc}</p>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </section>
-
-                <!-- Tech Stack & Skills -->
-                <section class="py-24 bg-slate-900 text-slate-200">
-                    <div class="max-w-5xl mx-auto px-6">
-                        <!-- Tech Stack -->
-                        <div class="mb-20 reveal-on-scroll">
-                            <h2 class="text-2xl font-bold mb-8 text-white">${content.tech.title}</h2>
-                            <div class="space-y-6">
-                                <div>
-                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">${content.tech.labels.primary}</p>
-                                    <div class="flex flex-wrap gap-2">
-                                        ${content.tech.primary.map(t => `<span class="px-3 py-1 bg-indigo-600/20 border border-indigo-500/50 text-indigo-300 rounded text-sm font-medium">${t}</span>`).join('')}
-                                    </div>
-                                </div>
-                                <div>
-                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">${content.tech.labels.secondary}</p>
-                                    <div class="flex flex-wrap gap-2">
-                                        ${content.tech.secondary.map(t => `<span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-400 rounded text-sm">${t}</span>`).join('')}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Skills Grid -->
-                        <div class="reveal-on-scroll">
-                            <h2 class="text-2xl font-bold mb-8 text-white">${content.skills.title}</h2>
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                                ${content.skills.categories.map(cat => `
-                                    <div class="space-y-4">
-                                        <h3 class="font-bold text-lg text-indigo-400">${cat.name}</h3>
-                                        <ul class="space-y-2">
-                                            ${cat.items.map(item => `<li class="flex items-center text-sm text-slate-400"><div class="w-1.5 h-1.5 bg-slate-600 rounded-full mr-2"></div> ${item}</li>`).join('')}
-                                        </ul>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- About & Contact -->
-                <section id="about" class="py-24 max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-16">
-                    <div class="reveal-on-scroll">
-                        <h2 class="text-3xl font-bold mb-6">${content.about.title}</h2>
-                        <p class="text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-                            ${content.about.text}
-                        </p>
-                    </div>
-                    <div id="contact" class="bg-slate-100 dark:bg-slate-900 p-8 rounded-xl border border-slate-200 dark:border-slate-800 reveal-on-scroll">
-                        <h2 class="text-2xl font-bold mb-6">${content.contact.title}</h2>
-                        <ul class="space-y-4">
-                            <li>
-                                <a href="mailto:${content.contact.email}" class="flex items-center text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                                    ${icons.mail} ${content.contact.email}
-                                </a>
-                            </li>
-                            <li>
-                                <a href="${content.contact.linkedin}" target="_blank" rel="noopener noreferrer" class="flex items-center text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                                    ${icons.linkedin} LinkedIn Profile
-                                </a>
-                            </li>
-                        </ul>
-                        <div class="mt-8 pt-8 border-t border-slate-200 dark:border-slate-700">
-                            <a href="#" class="inline-flex items-center px-6 py-3 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded font-semibold hover:opacity-90 transition-opacity w-full justify-center">
-                                ${icons.download} ${content.contact.cvLabel}
-                            </a>
-                        </div>
-                    </div>
-                </section>
-            `;
-
-      setupIntersectionObserver();
-    }
-
-    /**
-     * --------------------------------------------------------------------------
-     * MODAL LOGIC
-     * --------------------------------------------------------------------------
-     */
-    function openModal(projectId) {
-
-      const project = DATA[currentLang].work.cases.find(c => c.id === projectId);
-
-      if (!project) return;
-
-      const modalBackdrop = document.getElementById('modal-backdrop');
-      const modalContent = document.getElementById('modal-content');
-
-      const isEnglish = currentLang === 'en';
-      const summaryTitle = isEnglish ? 'Summary' : 'Resumen';
-      const highlightsTitle = isEnglish ? 'Highlights' : 'Puntos Clave';
-      const impactTitle = isEnglish ? 'Business Impact' : 'Impacto';
-      const hasLink = project.link && project.link.length > 0;
-      const viewProjectText = isEnglish ? 'View Project' : 'Visitar';
-      const btnLink = hasLink ? `
-        <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded font-semibold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-500/20">
-            ${viewProjectText} ${icons.arrowRight}
-        </a>
-      ` : '';
-
-      modalContent.innerHTML = `
-        <div class="relative">
-          <img src="${project.image}" alt="${project.title}" class="w-full h-48 sm:h-64 object-cover">
-        </div>
-        <div class="p-6 sm:p-8 space-y-8">
-          <div>
-            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">${project.title}</h2>
-            <p class="text-slate-200 text-sm sm:text-base">${project.summary}</p>
-          </div>
-          <div class="flex flex-wrap gap-2 mb-3">
-            ${project?.stack?.map(s => `
-                <span class="text-xs font-mono px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-light-muted dark:text-dark-muted" style="font-weight:500">${s}</span>
-            `)?.join('') || ''}
-          </div>
-          <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">${highlightsTitle}</h3>
-            <ul class="space-y-3">
-                ${project?.highlights?.map(h => `
-                  <li class="flex items-start text-slate-700 dark:text-slate-300">
-                    <span class="text-indigo-500 mr-2 mt-0.5">●</span>
-                    <span>${h}</span>
-                  </li>
-                `)?.join('')}
-            </ul>
-          </div>
-          <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">${impactTitle}</h3>
-            <ul class="space-y-3">
-              ${project?.impact?.map(i => `
-                <li class="flex items-start text-slate-700 dark:text-slate-300">
-                  ${icons.check}
-                  <span>${i}</span>
-                </li>
-              `)?.join('')}
-            </ul>
-          </div>
-          ${btnLink}
-        </div>
-      `;
-
-      modalBackdrop.classList.remove('hidden');
-      document.body.style.overflow = 'hidden'; // Lock scroll
-
-      // Trigger animation
-      requestAnimationFrame(() => {
-        modalBackdrop.classList.remove('opacity-0');
-        const panel = document.getElementById('modal-panel');
-        panel.classList.remove('scale-95');
-        panel.classList.add('scale-100');
-      });
-    }
-
-    function closeModal() {
-      const modalBackdrop = document.getElementById('modal-backdrop');
-      const panel = document.getElementById('modal-panel');
-
-      modalBackdrop.classList.add('opacity-0');
-      panel.classList.remove('scale-100');
-      panel.classList.add('scale-95');
-
-      setTimeout(() => {
-        modalBackdrop.classList.add('hidden');
-        document.body.style.overflow = ''; // Unlock scroll
-      }, 300);
-    }
-
-    // Close on backdrop click
-    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
-      if (e.target.id === 'modal-backdrop') closeModal();
+    ROLES.forEach((name,i)=>{
+      cx.globalAlpha=names;cx.fillStyle=Math.abs(pass(i,time))<.5?COLORS[1]:'#a9a8a4';cx.fillText(name,at((i-1)*1.1),line);
     });
-
-    // Close on ESC
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-    });
-
-    document.getElementById('modal-close').addEventListener('click', closeModal);
-
-    /**
-     * --------------------------------------------------------------------------
-     * ANIMATION LOGIC
-     * --------------------------------------------------------------------------
-     */
-    function setupIntersectionObserver() {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-          }
-        });
-      }, { threshold: 0.1 });
-
-      document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
-    }
-
-    /**
-     * --------------------------------------------------------------------------
-     * EVENT LISTENERS & INIT
-     * --------------------------------------------------------------------------
-     */
-
-    // Theme Toggle
-    document.getElementById('theme-toggle').addEventListener('click', () => {
-      document.documentElement.classList.toggle('dark');
-      localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-    });
-
-    // Language Toggle (History API)
-    // document.getElementById('lang-toggle').addEventListener('click', () => {
-    //   if (currentLang === 'en') {
-    //     currentLang = 'es';
-    //     window.history.pushState({}, '', '/es');
-    //   } else {
-    //     currentLang = 'en';
-    //     window.history.pushState({}, '', '/');
-    //   }
-    //   renderApp();
-    //   window.scrollTo(0, 0);
-    // });
-    document.getElementById('lang-toggle').addEventListener('click', () => {
-      const url = new URL(window.location.href);
-
-      if (currentLang === 'en') {
-        currentLang = 'es';
-        url.searchParams.set('lang', 'es');
-      } else {
-        currentLang = 'en';
-        url.searchParams.delete('lang'); // vuelve a default en (o podés setear lang=en)
-      }
-
-      window.history.pushState({}, '', url.toString());
-      renderApp();
-      window.scrollTo(0, 0);
-    });
-
-    // Handle Browser Back/Forward
-    window.addEventListener('popstate', () => {
-      currentLang = detectLanguage();
-      renderApp();
-    });
-
-    // Initial Render
-    renderApp();
-
-  </script>
+    for(const g of GATES){const d=near(g,time);check(at(g),line-R*.5,R,smooth((d+.1)/.12)*(1-smooth((d-.5)/.2)))}
+  }
+};
+const still=()=>{time=4.2;step(0,true);paint()};
+const frame=n=>{
+  const dt=Math.min(.05,(n-last)/1000||.016);last=n;time+=dt;
+  mouse.sx+=(mouse.x-mouse.sx)*.05;mouse.sy+=(mouse.y-mouse.sy)*.05;
+  step(dt);paint();raf=requestAnimationFrame(frame);
+};
+const run=()=>{cancelAnimationFrame(raf);if(calm.matches)still();else if(!document.hidden){last=performance.now();raf=requestAnimationFrame(frame)}};
+const size=()=>{
+  const r=Math.min(devicePixelRatio||1,2);
+  W=cv.clientWidth;H=cv.clientHeight;phone=W<=800;
+  textEnd=document.querySelector('.act').getBoundingClientRect().bottom+scrollY;
+  cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
+  if(calm.matches)still();
+};
+pickShape();size();step(0,true);
+for(let i=0;i<N;i++){P[i*5+1]+=(seed[i]-.5)*2.4;P[i*5+3]=0} // the field settles in on load
+run();
+const ro=new ResizeObserver(size);ro.observe(cv);ro.observe(document.querySelector('.lead'));
+addEventListener('scroll',pickShape,{passive:true});
+document.addEventListener('visibilitychange',run);
+calm.addEventListener('change',run);
+if(matchMedia('(hover:hover)').matches){
+  addEventListener('pointermove',e=>{mouse.x=e.clientX/W*2-1;mouse.y=e.clientY/H*2-1;mouse.px=e.clientX;mouse.py=e.clientY},{passive:true});
+  document.documentElement.addEventListener('pointerleave',()=>{mouse.px=mouse.py=-999});
+}
+}
+</script>
 </body>
-
 </html>
